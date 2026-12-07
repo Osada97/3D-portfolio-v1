@@ -1,9 +1,3 @@
-import SceneLoader from "./_components/three/SceneLoader";
-
 export default function Home() {
-  return (
-    <main className="h-screen w-screen">
-      <SceneLoader />
-    </main>
-  );
+  return <></>;
 }
