@@ -1,15 +1,20 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Environment, OrbitControls } from "@react-three/drei";
-import { Monitor, MONITOR_CENTER } from "./monitor/Monitor";
+import { Environment } from "@react-three/drei";
+import { Monitor } from "./monitor/Monitor";
+import { DebugControls } from "./debug/DebugControls";
+import { Leva } from "leva";
 
-export default function Experience() {
+export default function Experience({ debug }: { debug: boolean }) {
   return (
-    <Canvas camera={{ position: [0, 0.3, 0.85], fov: 40 }}>
-      <Environment preset="city" />
-      <Monitor />
-      <OrbitControls target={MONITOR_CENTER} />
-    </Canvas>
+    <>
+      <Leva hidden={!debug} />
+      <Canvas camera={{ fov: 40 }}>
+        <Environment preset="city" />
+        <Monitor />
+        <DebugControls debug={debug} />
+      </Canvas>
+    </>
   );
 }
