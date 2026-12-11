@@ -1,7 +1,7 @@
 import { useThree } from "@react-three/fiber";
 import { useEffect } from "react";
 import * as THREE from "three";
-import { SCREEN } from "../monitor/Monitor";
+import { SCREEN } from "../constants";
 
 const BEZEL_MARGIN = 1.06;
 

@@ -1,7 +1,7 @@
 import { OrbitControls, Stats } from "@react-three/drei";
 import { useControls } from "leva";
-import { SCREEN } from "../monitor/Monitor";
 import { ScreenCamera } from "../camera/ScreenCamera";
+import { SCREEN } from "../constants";
 
 export function DebugControls({ debug }: { debug: boolean }) {
   const { orbitControls, axes, grid, stats } = useControls("Debug", {
