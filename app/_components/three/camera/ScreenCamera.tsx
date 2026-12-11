@@ -1,9 +1,7 @@
 import { useThree } from "@react-three/fiber";
 import { useEffect } from "react";
 import * as THREE from "three";
-import { SCREEN } from "../constants";
-
-const BEZEL_MARGIN = 1.06;
+import { BEZEL_MARGIN, SCREEN } from "../constants";
 
 export const ScreenCamera = () => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;

@@ -4,3 +4,5 @@ export const SCREEN = {
   width: 0.527,
   height: 0.2965,
 };
+
+export const BEZEL_MARGIN = 1.06;
