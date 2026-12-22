@@ -1,12 +1,13 @@
 "use client";
 
+import { CirrusTabsProvider } from "./apps/cirrus/CirrusTabsProvider";
 import { ClockWidget } from "./Clock";
 import { DesktopIcon } from "./DesktopIcon";
 import { APPS } from "./os/apps";
 import { DESKTOP_ROOT_ATTRIBUTE } from "./os/desktopScale";
 import { OsProvider, useOsActions } from "./os/OsProvider";
-import { StartMenu } from "./start/StartMenu";
 import { WeatherProvider } from "./os/weather/WeatherProvider";
+import { StartMenu } from "./start/StartMenu";
 import { Taskbar } from "./taskbar/Taskbar";
 import { WeatherFlyout } from "./weather/WeatherFlyout";
 import { WindowLayer } from "./window/WindowLayer";
@@ -23,7 +24,9 @@ export const Desktop = () => {
           <div className="absolute top-18 right-24">
             <ClockWidget />
           </div>
-          <WindowLayer />
+          <CirrusTabsProvider>
+            <WindowLayer />
+          </CirrusTabsProvider>
           <StartMenu />
           <WeatherFlyout />
           <Taskbar />

@@ -115,3 +115,34 @@ export const BatteryIcon = () => (
     <path d="M26 6v4" />
   </svg>
 );
+
+export const ChevronLeftIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M15 18l-6-6 6-6" />
+  </LineIcon>
+);
+
+export const ChevronRightIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M9 18l6-6-6-6" />
+  </LineIcon>
+);
+
+export const ReloadIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" />
+  </LineIcon>
+);
+
+export const LockIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </LineIcon>
+);
+
+export const PlusIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M12 3v18M3 12h18" />
+  </LineIcon>
+);
