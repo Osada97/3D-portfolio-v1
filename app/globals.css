@@ -121,6 +121,7 @@
   --animate-loading: ozLoading 1.1s ease-in-out infinite;
   --animate-pop: ozUp 0.24s var(--ease-soft);
   --animate-fade: ozFade 0.3s ease-out;
+  --animate-fade-out: ozFade 0.16s ease-in reverse forwards;
   --animate-boot: ozBoot 1.2s ease-in-out;
 
   @keyframes ozIn {

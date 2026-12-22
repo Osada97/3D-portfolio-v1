@@ -1,8 +1,17 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
+import { FocusLayer } from "../focus/FocusLayer";
+import { usePresence } from "../focus/usePresence";
 import type { App } from "../os/apps";
-import { DOCK_ICON_SIZE } from "../os/constants";
+import { DOCK_ICON_SIZE, WINDOW_CLOSE_MS } from "../os/constants";
 import { getWorkArea, useDeskSize } from "../os/deskSize";
 import { getDockPosition } from "../os/dockPosition";
 import { useOsActions } from "../os/OsProvider";
@@ -16,11 +25,22 @@ type Props = {
   state: WindowState;
   /** 0 is the back-most window. */
   layer: number;
+  inFocusMode: boolean;
   children: ReactNode;
 };
 
+/**
+ * The element an app is drawn into. It stays the same for as long as the
+ * window is open, so the app keeps its state when the element is moved.
+ */
+function createContentElement() {
+  const element = document.createElement("div");
+  element.className = "flex min-h-0 flex-1 flex-col";
+  return element;
+}
+
 /** The frame around an app: position, size, stacking and animations. */
-export function Window({ app, state, layer, children }: Props) {
+export function Window({ app, state, layer, inFocusMode, children }: Props) {
   const { maximised, minimised, closing } = state;
   const { focusApp } = useOsActions();
   const desk = useDeskSize();
@@ -30,6 +50,12 @@ export function Window({ app, state, layer, children }: Props) {
     maximised,
   );
   const frame = useRef<HTMLElement>(null);
+  const home = useRef<HTMLDivElement>(null);
+  const [content] = useState(createContentElement);
+  const focusLayer = usePresence(inFocusMode, WINDOW_CLOSE_MS);
+  const away = focusLayer.present;
+
+  useLayoutEffect(() => home.current?.append(content), [content]);
 
   // A minimised window flies to its taskbar button, so find out where that is.
   useLayoutEffect(() => {
@@ -42,8 +68,8 @@ export function Window({ app, state, layer, children }: Props) {
 
   // Move the keyboard into a window when it appears.
   useEffect(() => {
-    if (!minimised) frame.current?.focus({ preventScroll: true });
-  }, [minimised]);
+    if (!minimised && !away) frame.current?.focus({ preventScroll: true });
+  }, [minimised, away]);
 
   const box = maximised
     ? { left: 0, top: 0, ...getWorkArea(desk) }
@@ -66,13 +92,32 @@ export function Window({ app, state, layer, children }: Props) {
       style={{ ...box, zIndex: layer, ...(minimised && minimisedStyle) }}
       className={`absolute flex flex-col overflow-clip border border-window-border bg-window text-ink-900 shadow-window outline-none ${
         maximised ? "rounded-none" : "rounded-window"
-      } ${closing ? "animate-window-out" : "animate-window-in"} ${
-        dragging ? "" : minimised ? "window-minimised" : "window-motion"
-      }`}
+      } ${
+        // Empty while its app is in focus mode, then it appears again.
+        away
+          ? "invisible"
+          : closing
+            ? "animate-window-out"
+            : "animate-window-in"
+      } ${dragging ? "" : minimised ? "window-minimised" : "window-motion"}`}
     >
-      <WindowContext value={{ app, maximised, dragHandlers: handlers }}>
-        {children}
-      </WindowContext>
+      <div ref={home} className="flex min-h-0 flex-1 flex-col" />
+      {createPortal(
+        <WindowContext
+          value={{ app, maximised, inFocusMode, dragHandlers: handlers }}
+        >
+          {children}
+        </WindowContext>,
+        content,
+      )}
+      {away && (
+        <FocusLayer
+          app={app}
+          content={content}
+          home={home}
+          leaving={focusLayer.leaving}
+        />
+      )}
     </section>
   );
 }

@@ -68,6 +68,12 @@ export const CloseIcon = () => (
   </ControlIcon>
 );
 
+export const FocusIcon = () => (
+  <ControlIcon>
+    <path d="M6 .5h3.5V4M9.5.5l-4 4M4 9.5H.5V6M.5 9.5l4-4" />
+  </ControlIcon>
+);
+
 export const SearchIcon = (props: IconProps) => (
   <LineIcon {...props}>
     <circle cx="11" cy="11" r="7" />

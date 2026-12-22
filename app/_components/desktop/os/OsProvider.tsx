@@ -28,6 +28,8 @@ function createActions(dispatch: (action: OsAction) => void) {
       dispatch({ type: "move", id, position }),
     navigate: (id: AppId, route: string | null) =>
       dispatch({ type: "navigate", id, route }),
+    toggleFocusMode: (id: AppId) => dispatch({ type: "toggleFocusMode", id }),
+    exitFocusMode: () => dispatch({ type: "exitFocusMode" }),
     togglePopover: (popover: PopoverId) =>
       dispatch({ type: "togglePopover", popover }),
     closePopover: () => dispatch({ type: "closePopover" }),

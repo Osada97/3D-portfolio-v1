@@ -2,11 +2,14 @@ import { getApp } from "../../os/apps";
 import { AppIcon } from "../../ui/AppIcon";
 import { PenIcon, SearchIcon } from "../../ui/icons";
 import { TitleBar } from "../../window/TitleBar";
+import { useWindow } from "../../window/WindowContext";
 import { Avatar } from "./PostParts";
 
 type Props = { search: string; onSearch: (text: string) => void };
 
 export function OreadHeader({ search, onSearch }: Props) {
+  const { inFocusMode } = useWindow();
+
   return (
     <TitleBar className="h-15 items-center gap-3.5 border-b border-ink-200 bg-window pl-6">
       <AppIcon src={getApp("oread").icon} size={32} />
@@ -37,7 +40,8 @@ export function OreadHeader({ search, onSearch }: Props) {
         </span>
       </button>
       <Avatar className="size-8.5 text-ui" />
-      <div className="ml-1.5 h-7 w-px bg-ink-200" />
+      {/* The line between the header and the window buttons. */}
+      {!inFocusMode && <div className="ml-1.5 h-7 w-px bg-ink-200" />}
     </TitleBar>
   );
 }

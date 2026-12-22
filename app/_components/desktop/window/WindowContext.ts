@@ -5,6 +5,8 @@ import type { useWindowDrag } from "./useWindowDrag";
 type WindowContextValue = {
   app: App;
   maximised: boolean;
+  /** True while the app fills the whole browser. */
+  inFocusMode: boolean;
   dragHandlers: ReturnType<typeof useWindowDrag>["handlers"];
 };
 

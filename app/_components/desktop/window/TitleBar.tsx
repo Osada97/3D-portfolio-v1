@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useOsActions } from "../os/OsProvider";
 import {
   CloseIcon,
+  FocusIcon,
   MaximiseIcon,
   MinimiseIcon,
   RestoreIcon,
@@ -15,11 +16,18 @@ type Props = { className?: string; children: ReactNode };
 
 /**
  * The bar an app draws at the top of its window. Drag it to move the window,
- * double-click it to maximise. The window buttons are added on the right.
+ * double-click it to maximise. The window buttons are added on the right. In
+ * focus mode there is no window, so it is only a bar.
  */
 export function TitleBar({ className = "", children }: Props) {
-  const { app, dragHandlers } = useWindow();
+  const { app, dragHandlers, inFocusMode } = useWindow();
   const { toggleMaximise } = useOsActions();
+
+  if (inFocusMode) {
+    return (
+      <header className={`flex shrink-0 pr-4 ${className}`}>{children}</header>
+    );
+  }
 
   return (
     <header
@@ -37,12 +45,21 @@ export function TitleBar({ className = "", children }: Props) {
 
 function WindowControls() {
   const { app, maximised } = useWindow();
-  const { minimiseApp, toggleMaximise, closeApp } = useOsActions();
+  const { toggleFocusMode, minimiseApp, toggleMaximise, closeApp } =
+    useOsActions();
   const button =
     "flex w-11.5 items-center justify-center text-ink-700 -outline-offset-2 transition-colors";
 
   return (
     <div className="flex shrink-0 self-stretch">
+      <button
+        aria-label={`Focus on ${app.label}`}
+        title="Focus mode (F)"
+        onClick={() => toggleFocusMode(app.id)}
+        className={`${button} hover:bg-subtle`}
+      >
+        <FocusIcon />
+      </button>
       <button
         aria-label={`Minimise ${app.label}`}
         onClick={() => minimiseApp(app.id)}

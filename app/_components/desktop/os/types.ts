@@ -23,6 +23,8 @@ export type OsState = {
   /** App ids from back to front: the last one is on top. */
   order: AppId[];
   popover: PopoverId | null;
+  /** The app shown in focus mode: full screen, on top of everything. */
+  focusedFullscreen: AppId | null;
   /** The text in the taskbar search box. */
   query: string;
 };
@@ -37,6 +39,8 @@ export type OsAction =
   | { type: "navigate"; id: AppId; route: string | null }
   | { type: "startClosing"; id: AppId }
   | { type: "finishClosing"; id: AppId }
+  | { type: "toggleFocusMode"; id: AppId }
+  | { type: "exitFocusMode" }
   | { type: "fitWindows"; desk: DeskSize }
   | { type: "togglePopover"; popover: PopoverId }
   | { type: "closePopover" }

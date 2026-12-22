@@ -21,6 +21,7 @@ export function createInitialState(): OsState {
     windows,
     order: APPS.map((app) => app.id),
     popover: null,
+    focusedFullscreen: null,
     query: "",
   };
 }
@@ -58,6 +59,11 @@ function closePopover(state: OsState): OsState {
   return { ...state, popover: null, query: "" };
 }
 
+function leaveFocusMode(state: OsState): OsState {
+  if (!state.focusedFullscreen) return state;
+  return { ...state, focusedFullscreen: null };
+}
+
 function show(state: OsState, id: AppId, patch: Partial<WindowState> = {}) {
   return bringToFront(
     update(closePopover(state), id, {
@@ -72,8 +78,13 @@ function show(state: OsState, id: AppId, patch: Partial<WindowState> = {}) {
 
 export function osReducer(state: OsState, action: OsAction): OsState {
   switch (action.type) {
-    case "open":
-      return show(state, action.id, { route: action.route });
+    case "open": {
+      // Another app cannot open behind focus mode, where nobody would see it.
+      const stays = state.focusedFullscreen === action.id;
+      return show(stays ? state : leaveFocusMode(state), action.id, {
+        route: action.route,
+      });
+    }
 
     // A taskbar click: open, bring forward, or minimise if already in front.
     case "tap":
@@ -86,7 +97,7 @@ export function osReducer(state: OsState, action: OsAction): OsState {
       return bringToFront(state, action.id);
 
     case "minimise":
-      return update(state, action.id, { minimised: true });
+      return update(leaveFocusMode(state), action.id, { minimised: true });
 
     case "toggleMaximise":
       return update(state, action.id, {
@@ -100,7 +111,7 @@ export function osReducer(state: OsState, action: OsAction): OsState {
       return update(state, action.id, { route: action.route });
 
     case "startClosing":
-      return update(state, action.id, { closing: true });
+      return update(leaveFocusMode(state), action.id, { closing: true });
 
     // Ignored if the app was opened again while it was fading out.
     case "finishClosing":
@@ -111,6 +122,16 @@ export function osReducer(state: OsState, action: OsAction): OsState {
         minimised: false,
         maximised: false,
       });
+
+    case "toggleFocusMode":
+      if (state.focusedFullscreen === action.id) return leaveFocusMode(state);
+      return {
+        ...bringToFront(closePopover(state), action.id),
+        focusedFullscreen: action.id,
+      };
+
+    case "exitFocusMode":
+      return leaveFocusMode(state);
 
     // The desktop changed size: bring back windows that are now outside it.
     case "fitWindows":
