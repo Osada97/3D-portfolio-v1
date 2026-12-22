@@ -9,20 +9,13 @@ import { BatteryIcon, VolumeIcon, WifiIcon } from "../ui/icons";
 import { popoverTrigger } from "../ui/Popover";
 import { AppButton } from "./AppButton";
 import { SearchBox } from "./SearchBox";
-
-//TODO: Automate the weather icon and temperature based on the user's location and current weather conditions.
+import { WeatherPill } from "./WeatherPill";
 
 /** Three floating pills: weather, the dock, and the clock. */
 export function Taskbar() {
   return (
     <div className="pointer-events-none absolute inset-x-5 bottom-4 z-20 flex h-16 items-center justify-between *:pointer-events-auto">
-      <div className="glass flex h-14 items-center gap-2.5 rounded-pill pr-4.5 pl-3.5">
-        <AppIcon src={SYSTEM_ICONS.weather} size={32} />
-        <div className="text-label">
-          <div className="font-semibold">24°</div>
-          <div className="text-text-muted">Mostly cloudy</div>
-        </div>
-      </div>
+      <WeatherPill />
       <Dock />
       <StatusPill />
     </div>

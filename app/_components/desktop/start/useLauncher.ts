@@ -1,6 +1,6 @@
 "use client";
 
-import { APPS } from "../os/apps";
+import { APPS, SYSTEM_ICONS } from "../os/apps";
 import { useOsActions } from "../os/OsProvider";
 
 /** Something the Start menu can open. */
@@ -17,14 +17,22 @@ function matches(item: LaunchItem, query: string) {
 
 /** Everything the Start menu shows, and what the search box finds. */
 export function useLauncher(query: string) {
-  const { openApp } = useOsActions();
+  const { openApp, togglePopover } = useOsActions();
 
-  const pinned: LaunchItem[] = APPS.map(({ id, label, icon }) => ({
-    id,
-    label,
-    icon,
-    launch: () => openApp(id),
-  }));
+  const pinned: LaunchItem[] = [
+    ...APPS.map(({ id, label, icon }) => ({
+      id,
+      label,
+      icon,
+      launch: () => openApp(id),
+    })),
+    {
+      id: "weather",
+      label: "Weather",
+      icon: SYSTEM_ICONS.weather,
+      launch: () => togglePopover("weather"),
+    },
+  ];
 
   const text = query.trim().toLowerCase();
   const results = text ? pinned.filter((item) => matches(item, text)) : [];

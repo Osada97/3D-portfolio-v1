@@ -6,24 +6,29 @@ import { APPS } from "./os/apps";
 import { DESKTOP_ROOT_ATTRIBUTE } from "./os/desktopScale";
 import { OsProvider, useOsActions } from "./os/OsProvider";
 import { StartMenu } from "./start/StartMenu";
+import { WeatherProvider } from "./os/weather/WeatherProvider";
 import { Taskbar } from "./taskbar/Taskbar";
+import { WeatherFlyout } from "./weather/WeatherFlyout";
 import { WindowLayer } from "./window/WindowLayer";
 
 export const Desktop = () => {
   return (
     <OsProvider>
-      <div
-        {...{ [DESKTOP_ROOT_ATTRIBUTE]: "" }}
-        className="wallpaper relative h-270 w-480 overflow-clip font-sans text-text select-none"
-      >
-        <DesktopIcons />
-        <div className="absolute top-18 right-24">
-          <ClockWidget />
+      <WeatherProvider>
+        <div
+          {...{ [DESKTOP_ROOT_ATTRIBUTE]: "" }}
+          className="wallpaper relative h-270 w-480 overflow-clip font-sans text-text select-none"
+        >
+          <DesktopIcons />
+          <div className="absolute top-18 right-24">
+            <ClockWidget />
+          </div>
+          <WindowLayer />
+          <StartMenu />
+          <WeatherFlyout />
+          <Taskbar />
         </div>
-        <WindowLayer />
-        <StartMenu />
-        <Taskbar />
-      </div>
+      </WeatherProvider>
     </OsProvider>
   );
 };
