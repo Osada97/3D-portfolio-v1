@@ -1,4 +1,5 @@
 import type { AppId } from "./apps";
+import type { DeskSize } from "./deskSize";
 
 export type Point = { x: number; y: number };
 
@@ -8,7 +9,8 @@ export type WindowState = {
   closing: boolean;
   minimised: boolean;
   maximised: boolean;
-  position: Point;
+  /** In desktop pixels, or null until the window is moved. */
+  position: Point | null;
   /** What the app is showing, e.g. the slug of an Oread post. */
   route: string | null;
 };
@@ -35,6 +37,7 @@ export type OsAction =
   | { type: "navigate"; id: AppId; route: string | null }
   | { type: "startClosing"; id: AppId }
   | { type: "finishClosing"; id: AppId }
+  | { type: "fitWindows"; desk: DeskSize }
   | { type: "togglePopover"; popover: PopoverId }
   | { type: "closePopover" }
   | { type: "search"; query: string };

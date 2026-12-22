@@ -26,7 +26,11 @@ function StartPanel() {
   const now = useNow();
 
   return (
-    <Popover id="start" label="Start menu" className="left-160 w-160 gap-6 p-8">
+    <Popover
+      id="start"
+      label="Start menu"
+      className="left-1/2 w-160 -translate-x-1/2 gap-6 p-8"
+    >
       <div>
         <div className="text-ui text-text-muted">
           {getGreeting(now.getHours())}

@@ -5,8 +5,8 @@ export function BlockedPage({ url }: { url: string }) {
   const host = getHost(url);
 
   return (
-    <div className="flex h-full animate-fade items-center justify-center">
-      <div className="flex w-130 flex-col items-start gap-3.5 rounded-window border border-ink-200 bg-window p-10 shadow-card">
+    <div className="flex min-h-full animate-fade items-center justify-center p-6">
+      <div className="flex w-full max-w-130 flex-col items-start gap-3.5 rounded-window border border-ink-200 bg-window p-10 shadow-card">
         <div className="text-label font-semibold tracking-wide text-accent uppercase">
           Opens outside OZORA
         </div>

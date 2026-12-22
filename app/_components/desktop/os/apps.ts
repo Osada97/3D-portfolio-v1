@@ -2,8 +2,18 @@ type AppConfig = {
   id: string;
   label: string;
   icon: string;
-  /** Size and first position of the app's window, in desktop pixels. */
-  window: { x: number; y: number; width: number; height: number };
+  /**
+   * The app's window. x, y, width and height are a share of the desktop (0.5
+   * is half of it). maxWidth and maxHeight are in desktop pixels.
+   */
+  window: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    maxWidth: number;
+    maxHeight: number;
+  };
 };
 
 /** Every app on the desktop, in the order the icons are shown. */
@@ -12,13 +22,27 @@ export const APPS = [
     id: "oread",
     label: "Oread",
     icon: "/desktop/icons/oread.png",
-    window: { x: 300, y: 60, width: 1320, height: 900 },
+    window: {
+      x: 0.156,
+      y: 0.056,
+      width: 0.8,
+      height: 0.84,
+      maxWidth: 1320,
+      maxHeight: 900,
+    },
   },
   {
     id: "cirrus",
     label: "Cirrus",
     icon: "/desktop/icons/cirrus.png",
-    window: { x: 180, y: 90, width: 1240, height: 800 },
+    window: {
+      x: 0.094,
+      y: 0.083,
+      width: 0.7,
+      height: 0.76,
+      maxWidth: 1240,
+      maxHeight: 800,
+    },
   },
 ] as const satisfies readonly AppConfig[];
 

@@ -19,7 +19,7 @@ export function NewTabPage({ onVisit }: Props) {
     dispatch({ type: "add", page: createExternalPage(url, title) });
 
   return (
-    <div className="flex h-full animate-fade flex-col items-center gap-8 pt-30">
+    <div className="flex min-h-full animate-fade flex-col items-center gap-8 px-6 pt-30 pb-6">
       <div className="flex items-center gap-4">
         <AppIcon src={getApp("cirrus").icon} size={64} />
         <span className="font-display text-brand font-semibold text-sky-900">
@@ -29,7 +29,7 @@ export function NewTabPage({ onVisit }: Props) {
 
       <SearchForm onVisit={onVisit} />
 
-      <div className="flex gap-4">
+      <div className="flex flex-wrap justify-center gap-4">
         <QuickLink label="Oread" onClick={() => openApp("oread")}>
           <AppIcon src={getApp("oread").icon} size={40} />
         </QuickLink>
@@ -66,7 +66,7 @@ function SearchForm({ onVisit }: Props) {
         event.preventDefault();
         onVisit(text);
       }}
-      className="field flex h-14 w-160 items-center gap-3 rounded-full border border-ink-300 bg-window px-5.5 text-copy text-ink-600 shadow-card"
+      className="field flex h-14 w-full max-w-160 items-center gap-3 rounded-full border border-ink-300 bg-window px-5.5 text-copy text-ink-600 shadow-card"
     >
       <SearchIcon />
       <input

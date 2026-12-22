@@ -12,7 +12,7 @@ export function OreadHeader({ search, onSearch }: Props) {
       <AppIcon src={getApp("oread").icon} size={32} />
       <span className="font-serif text-wordmark font-bold">Oread</span>
 
-      <label className="field ml-4 flex h-9.5 w-65 items-center gap-2 rounded-full bg-subtle px-3.5 text-ui text-ink-600">
+      <label className="field ml-4 flex h-9.5 w-65 min-w-32 shrink items-center gap-2 rounded-full bg-subtle px-3.5 text-ui text-ink-600">
         <SearchIcon size={15} />
         <input
           value={search}
@@ -24,11 +24,11 @@ export function OreadHeader({ search, onSearch }: Props) {
         />
       </label>
 
-      <div className="flex-1" />
+      <div className="min-w-4 flex-1" />
 
       <button
         disabled
-        className="flex h-9.5 items-center gap-2 px-3.5 text-ui text-ink-600"
+        className="flex h-9.5 shrink-0 items-center gap-2 px-3.5 text-ui text-ink-600"
       >
         <PenIcon />
         Write

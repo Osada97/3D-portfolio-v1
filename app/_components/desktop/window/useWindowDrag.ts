@@ -2,10 +2,11 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 import type { App } from "../os/apps";
+import { useDeskSize } from "../os/deskSize";
 import { getDesktopScale } from "../os/desktopScale";
 import { useOsActions } from "../os/OsProvider";
-import { clampPosition } from "../os/osReducer";
 import type { Point } from "../os/types";
+import { clampDrag } from "../os/windowFrame";
 
 type Drag = { pointer: Point; origin: Point; scale: number; latest: Point };
 
@@ -22,6 +23,7 @@ export function isOnControl(target: EventTarget) {
  */
 export function useWindowDrag(app: App, position: Point, maximised: boolean) {
   const { moveWindow } = useOsActions();
+  const desk = useDeskSize();
   const drag = useRef<Drag | null>(null);
   const [livePosition, setLivePosition] = useState<Point | null>(null);
 
@@ -33,7 +35,7 @@ export function useWindowDrag(app: App, position: Point, maximised: boolean) {
     drag.current = {
       pointer: { x: event.clientX, y: event.clientY },
       origin: position,
-      scale: getDesktopScale(event.currentTarget),
+      scale: getDesktopScale(event.currentTarget, desk.width),
       latest: position,
     };
   };
@@ -43,12 +45,13 @@ export function useWindowDrag(app: App, position: Point, maximised: boolean) {
     if (!current) return;
 
     const { pointer, origin, scale } = current;
-    current.latest = clampPosition(
+    current.latest = clampDrag(
+      app,
       {
         x: Math.round(origin.x + (event.clientX - pointer.x) / scale),
         y: Math.round(origin.y + (event.clientY - pointer.y) / scale),
       },
-      app.window.width,
+      desk,
     );
     setLivePosition(current.latest);
   };

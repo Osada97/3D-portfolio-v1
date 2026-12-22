@@ -1,12 +1,5 @@
-/** The desktop is always laid out at this width, then scaled to the monitor. */
-export const DESKTOP_WIDTH = 1920;
-export const DESKTOP_HEIGHT = 1080;
-
-/** Windows live above the taskbar, which takes the bottom 96px. */
-export const WORK_AREA = {
-  width: DESKTOP_WIDTH,
-  height: DESKTOP_HEIGHT - 96,
-};
+/** The strip at the bottom that windows do not cover. */
+export const TASKBAR_HEIGHT = 96;
 
 /** The size of an app icon in the taskbar. */
 export const DOCK_ICON_SIZE = 34;

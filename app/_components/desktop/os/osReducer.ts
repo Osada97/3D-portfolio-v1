@@ -1,17 +1,17 @@
 import { APPS, type AppId } from "./apps";
-import { MIN_VISIBLE, WORK_AREA } from "./constants";
-import type { OsAction, OsState, Point, WindowState } from "./types";
+import type { OsAction, OsState, WindowState } from "./types";
+import { fitPosition } from "./windowFrame";
 
 export function createInitialState(): OsState {
   const windows = Object.fromEntries(
-    APPS.map(({ id, window }) => [
+    APPS.map(({ id }) => [
       id,
       {
         open: false,
         closing: false,
         minimised: false,
         maximised: false,
-        position: { x: window.x, y: window.y },
+        position: null,
         route: null,
       },
     ]),
@@ -32,17 +32,6 @@ export function isVisible(window: WindowState) {
 /** The front-most window the user can see, or null when there is none. */
 export function getFocusedApp(state: OsState): AppId | null {
   return state.order.findLast((id) => isVisible(state.windows[id])) ?? null;
-}
-
-/** Never off the top edge, and never so far out that it cannot be grabbed. */
-export function clampPosition({ x, y }: Point, width: number): Point {
-  return {
-    x: Math.min(
-      Math.max(x, MIN_VISIBLE.x - width),
-      WORK_AREA.width - MIN_VISIBLE.x,
-    ),
-    y: Math.min(Math.max(y, 0), WORK_AREA.height - MIN_VISIBLE.y),
-  };
 }
 
 function update(
@@ -122,6 +111,16 @@ export function osReducer(state: OsState, action: OsAction): OsState {
         minimised: false,
         maximised: false,
       });
+
+    // The desktop changed size: bring back windows that are now outside it.
+    case "fitWindows":
+      return APPS.reduce((next, app) => {
+        const { position } = next.windows[app.id];
+        if (!position) return next;
+        return update(next, app.id, {
+          position: fitPosition(app, position, action.desk),
+        });
+      }, state);
 
     case "togglePopover":
       return state.popover === action.popover

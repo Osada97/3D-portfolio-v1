@@ -3,12 +3,14 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useMemo,
   useReducer,
   type ReactNode,
 } from "react";
 import type { AppId } from "./apps";
 import { WINDOW_CLOSE_MS } from "./constants";
+import { useDeskSize } from "./deskSize";
 import { prefersReducedMotion } from "./motion";
 import { createInitialState, osReducer } from "./osReducer";
 import type { OsAction, OsState, Point, PopoverId } from "./types";
@@ -51,6 +53,9 @@ const ActionsContext = createContext<OsActions | null>(null);
 export function OsProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(osReducer, null, createInitialState);
   const actions = useMemo(() => createActions(dispatch), []);
+  const desk = useDeskSize();
+
+  useEffect(() => dispatch({ type: "fitWindows", desk }), [desk]);
 
   return (
     <ActionsContext value={actions}>

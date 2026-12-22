@@ -56,7 +56,7 @@ export function Popover({ id, label, className, children }: Props) {
       ref={panel}
       role="dialog"
       aria-label={label}
-      className={`glass absolute bottom-23 z-10 flex animate-pop flex-col rounded-popover shadow-popover ${className}`}
+      className={`glass popover-fit absolute bottom-23 z-10 flex animate-pop flex-col rounded-popover shadow-popover ${className}`}
     >
       {children}
     </div>

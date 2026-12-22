@@ -23,7 +23,7 @@ export function Article({ post, onBack }: Props) {
         tabIndex={-1}
         className="h-full overflow-auto outline-none"
       >
-        <article className="mx-auto flex w-175 animate-fade flex-col gap-5 pt-8 pb-20 select-text">
+        <article className="mx-auto flex max-w-187 animate-fade flex-col gap-5 px-6 pt-8 pb-20 select-text">
           <button
             onClick={onBack}
             className="-ml-2 flex h-8.5 items-center gap-1.5 self-start rounded-full pr-3 pl-2 text-ui text-ink-700 transition-colors hover:bg-subtle"

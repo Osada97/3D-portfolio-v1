@@ -8,9 +8,9 @@ type Props = TopicProps & { posts: Post[]; onOpen: (slug: string) => void };
 
 export function Feed({ posts, topic, onTopic, onOpen }: Props) {
   return (
-    <div className="h-full overflow-auto">
-      <div className="flex justify-center gap-14 px-14 py-9">
-        <div className="flex w-160 flex-col">
+    <div className="@container h-full overflow-auto">
+      <div className="flex justify-center gap-8 px-8 py-9 @5xl:gap-14 @5xl:px-14">
+        <div className="flex max-w-160 min-w-0 flex-1 flex-col">
           <TopicTabs topic={topic} onTopic={onTopic} />
           {posts.map((post) => (
             <PostCard
@@ -25,7 +25,7 @@ export function Feed({ posts, topic, onTopic, onOpen }: Props) {
             </p>
           )}
         </div>
-        <aside className="flex w-70 flex-col gap-7 pt-2">
+        <aside className="hidden w-70 shrink-0 flex-col @3xl:flex gap-7 pt-2">
           <TopicChips topic={topic} onTopic={onTopic} />
           <AuthorCard />
         </aside>

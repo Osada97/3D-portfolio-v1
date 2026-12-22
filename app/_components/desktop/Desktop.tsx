@@ -7,6 +7,7 @@ import { BootScreen } from "./BootScreen";
 import { ClockWidget } from "./Clock";
 import { DesktopIcon } from "./DesktopIcon";
 import { APPS } from "./os/apps";
+import { useDeskSize } from "./os/deskSize";
 import { DESKTOP_ROOT_ATTRIBUTE } from "./os/desktopScale";
 import { OsProvider, useOsActions } from "./os/OsProvider";
 import { WeatherProvider } from "./os/weather/WeatherProvider";
@@ -16,13 +17,16 @@ import { WeatherFlyout } from "./weather/WeatherFlyout";
 import { WindowLayer } from "./window/WindowLayer";
 
 export const Desktop = ({ posts }: { posts: Post[] }) => {
+  const desk = useDeskSize();
+
   return (
     <PostsContext value={posts}>
       <OsProvider>
         <WeatherProvider>
           <div
             {...{ [DESKTOP_ROOT_ATTRIBUTE]: "" }}
-            className="wallpaper relative h-270 w-480 overflow-clip font-sans text-text select-none"
+            style={desk}
+            className="wallpaper relative overflow-clip font-sans text-text select-none"
           >
             <DesktopIcons />
             <div className="absolute top-18 right-24">

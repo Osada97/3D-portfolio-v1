@@ -2,10 +2,12 @@
 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import type { App } from "../os/apps";
-import { DOCK_ICON_SIZE, WORK_AREA } from "../os/constants";
+import { DOCK_ICON_SIZE } from "../os/constants";
+import { getWorkArea, useDeskSize } from "../os/deskSize";
 import { getDockPosition } from "../os/dockPosition";
 import { useOsActions } from "../os/OsProvider";
 import type { WindowState } from "../os/types";
+import { getStartPosition, getWindowSize } from "../os/windowFrame";
 import { useWindowDrag } from "./useWindowDrag";
 import { WindowContext } from "./WindowContext";
 
@@ -21,9 +23,10 @@ type Props = {
 export function Window({ app, state, layer, children }: Props) {
   const { maximised, minimised, closing } = state;
   const { focusApp } = useOsActions();
+  const desk = useDeskSize();
   const { position, dragging, handlers } = useWindowDrag(
     app,
-    state.position,
+    state.position ?? getStartPosition(app, desk),
     maximised,
   );
   const frame = useRef<HTMLElement>(null);
@@ -31,21 +34,20 @@ export function Window({ app, state, layer, children }: Props) {
   // A minimised window flies to its taskbar button, so find out where that is.
   useLayoutEffect(() => {
     const element = frame.current;
-    const dock = element && getDockPosition(element, app.id);
+    const dock = element && getDockPosition(element, app.id, desk.width);
     if (!dock) return;
     element.style.setProperty("--dock-x", `${dock.x}px`);
     element.style.setProperty("--dock-y", `${dock.y}px`);
-  }, [app.id, minimised]);
+  }, [app.id, minimised, desk.width]);
 
   // Move the keyboard into a window when it appears.
   useEffect(() => {
     if (!minimised) frame.current?.focus({ preventScroll: true });
   }, [minimised]);
 
-  const { width, height } = app.window;
   const box = maximised
-    ? { left: 0, top: 0, ...WORK_AREA }
-    : { left: position.x, top: position.y, width, height };
+    ? { left: 0, top: 0, ...getWorkArea(desk) }
+    : { left: position.x, top: position.y, ...getWindowSize(app, desk) };
 
   // From the centre of the window to the button, shrinking to the icon's size.
   const minimisedStyle = {
