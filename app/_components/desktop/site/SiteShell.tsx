@@ -1,9 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { getApp, type SiteAppId } from "../os/apps";
 import { CloseIcon, MinimiseIcon } from "../ui/icons";
-import { useLeaveSite } from "./useLeaveSite";
+import { useSiteMotion } from "./useSiteMotion";
 
 type Props = {
   id: SiteAppId;
@@ -18,13 +18,17 @@ type Props = {
  * outside the zoomed desktop.
  */
 export function SiteShell({ id, header, children }: Props) {
-  const { minimise, close } = useLeaveSite(id);
+  const site = useRef<HTMLDivElement>(null);
+  const { minimise, close } = useSiteMotion(id, site);
   const { label } = getApp(id);
   const button =
     "flex w-11.5 items-center justify-center text-ink-700 -outline-offset-2 transition-colors";
 
   return (
-    <div className="fixed inset-0 z-10 flex animate-fade flex-col bg-window font-sans text-ink-900">
+    <div
+      ref={site}
+      className="fixed inset-0 z-10 flex animate-fade flex-col bg-window font-sans text-ink-900"
+    >
       <header className="flex h-15 shrink-0 items-center border-b border-ink-200">
         {header}
         <div className="flex shrink-0 self-stretch">

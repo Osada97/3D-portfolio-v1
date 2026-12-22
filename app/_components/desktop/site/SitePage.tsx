@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { isTyping } from "../os/keyboard";
 import { ReadingProgress } from "./ReadingProgress";
 
@@ -11,11 +11,18 @@ type Props = {
 };
 
 /**
- * The scrolling part of a site. Each page has its own, and Next.js hides a page
- * instead of removing it, so you come back to the same place.
+ * The scrolling part of a site. Next.js hides a page when you leave it, and
+ * shows the same one when you come back.
  */
 export function SitePage({ progress = false, children }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
+  const lastTop = useRef(0);
+
+  // The browser can forget the scroll position of a hidden page, so put it back
+  // when the page is shown again.
+  useLayoutEffect(() => {
+    if (lastTop.current) scroller.current?.scrollTo(0, lastTop.current);
+  }, []);
 
   // Give the page the arrow keys, unless you are typing in the search box.
   useEffect(() => {
@@ -29,6 +36,9 @@ export function SitePage({ progress = false, children }: Props) {
       <div
         ref={scroller}
         tabIndex={-1}
+        onScroll={({ currentTarget }) => {
+          lastTop.current = currentTarget.scrollTop;
+        }}
         className="@container h-full overflow-auto outline-none"
       >
         {children}
