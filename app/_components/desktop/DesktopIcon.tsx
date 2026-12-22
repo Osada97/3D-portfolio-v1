@@ -8,6 +8,10 @@ export function DesktopIcon({ label, icon, onOpen }: Props) {
     <button
       aria-label={`Open ${label}`}
       onDoubleClick={onOpen}
+      // A click without a mouse (Enter, Space, a screen reader) has detail 0.
+      onClick={(event) => {
+        if (event.detail === 0) onOpen();
+      }}
       className="pressable flex w-24 flex-col items-center gap-2 rounded-button px-1 py-2.5 focus:bg-sky-100/15"
     >
       <AppIcon src={icon} size={60} />

@@ -1,0 +1,31 @@
+import type { AppId } from "./apps";
+
+export type Point = { x: number; y: number };
+
+export type WindowState = {
+  open: boolean;
+  /** True while the fade-out plays, just before the window is removed. */
+  closing: boolean;
+  minimised: boolean;
+  maximised: boolean;
+  position: Point;
+  /** What the app is showing, e.g. the slug of an Oread post. */
+  route: string | null;
+};
+
+export type OsState = {
+  windows: Record<AppId, WindowState>;
+  /** App ids from back to front: the last one is on top. */
+  order: AppId[];
+};
+
+export type OsAction =
+  | { type: "open"; id: AppId; route: string | null }
+  | { type: "tap"; id: AppId }
+  | { type: "focus"; id: AppId }
+  | { type: "minimise"; id: AppId }
+  | { type: "toggleMaximise"; id: AppId }
+  | { type: "move"; id: AppId; position: Point }
+  | { type: "navigate"; id: AppId; route: string | null }
+  | { type: "startClosing"; id: AppId }
+  | { type: "finishClosing"; id: AppId };
