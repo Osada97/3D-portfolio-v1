@@ -1,13 +1,14 @@
+import type { ReactNode } from "react";
 import { useGLTF } from "@react-three/drei";
 import { ScreenDesktop } from "./ScreenDesktop";
 
-export function Monitor({ screen3D = false }: { screen3D?: boolean }) {
+export function Monitor({ screen }: { screen?: ReactNode }) {
   const { scene } = useGLTF("/models/monitor.glb");
 
   return (
     <group>
       <primitive object={scene} />
-      {screen3D && <ScreenDesktop />}
+      {screen && <ScreenDesktop>{screen}</ScreenDesktop>}
     </group>
   );
 }

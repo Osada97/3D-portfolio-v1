@@ -1,5 +1,6 @@
 "use client";
 
+import { Thumbnail } from "../apps/oread/PostParts";
 import { useOsState } from "../os/OsProvider";
 import { useNow } from "../os/useNow";
 import { PROFILE } from "../profile";
@@ -21,7 +22,7 @@ export function StartMenu() {
 
 function StartPanel() {
   const { query } = useOsState();
-  const { pinned, results, searching } = useLauncher(query);
+  const { pinned, latest, results, searching } = useLauncher(query);
   const now = useNow();
 
   return (
@@ -36,9 +37,16 @@ function StartPanel() {
       </div>
 
       {searching ? (
-        <Results items={results} query={query} />
+        <LaunchList
+          title="Results"
+          items={results}
+          emptyText={`Nothing found for “${query.trim()}”.`}
+        />
       ) : (
-        <PinnedApps items={pinned} />
+        <>
+          <PinnedApps items={pinned} />
+          <LaunchList title="Latest on Oread" items={latest} />
+        </>
       )}
 
       <div className="flex items-center justify-between border-t border-glass-border pt-4 text-caption text-text-muted">
@@ -47,6 +55,11 @@ function StartPanel() {
       </div>
     </Popover>
   );
+}
+
+function LaunchArt({ art, size }: { art: LaunchItem["art"]; size: number }) {
+  if ("icon" in art) return <AppIcon src={art.icon} size={size} />;
+  return <Thumbnail index={art.thumbnail} className="size-9 rounded-small" />;
 }
 
 function PinnedApps({ items }: { items: LaunchItem[] }) {
@@ -58,7 +71,7 @@ function PinnedApps({ items }: { items: LaunchItem[] }) {
           onClick={item.launch}
           className="pressable flex h-26 flex-col items-center justify-center gap-2.5 rounded-pill bg-sky-100/6 text-label font-medium"
         >
-          <AppIcon src={item.icon} size={44} />
+          <LaunchArt art={item.art} size={44} />
           {item.label}
         </button>
       ))}
@@ -66,30 +79,32 @@ function PinnedApps({ items }: { items: LaunchItem[] }) {
   );
 }
 
-function Results({ items, query }: { items: LaunchItem[]; query: string }) {
+type LaunchListProps = {
+  title: string;
+  items: LaunchItem[];
+  emptyText?: string;
+};
+
+function LaunchList({ title, items, emptyText }: LaunchListProps) {
   return (
-    <div className="flex flex-col gap-1" aria-live="polite">
-      <h2 className="mb-1.5 text-ui font-semibold">Results</h2>
+    <div className="flex flex-col gap-1">
+      <h2 className="mb-1.5 text-ui font-semibold">{title}</h2>
       {items.length === 0 && (
-        <p className="py-2.5 text-ui text-text-muted">
-          Nothing found for “{query.trim()}”.
+        <p role="status" className="py-2.5 text-ui text-text-muted">
+          {emptyText}
         </p>
       )}
       {items.map((item) => (
-        <LaunchRow key={item.id} item={item} />
+        <button
+          key={item.id}
+          onClick={item.launch}
+          className="pressable flex items-center gap-3 rounded-button px-3 py-2.5 text-left"
+        >
+          <LaunchArt art={item.art} size={36} />
+          <span className="flex-1 text-ui font-medium">{item.label}</span>
+          <span className="text-caption text-text-muted">{item.detail}</span>
+        </button>
       ))}
     </div>
-  );
-}
-
-function LaunchRow({ item }: { item: LaunchItem }) {
-  return (
-    <button
-      onClick={item.launch}
-      className="pressable flex items-center gap-3 rounded-button px-3 py-2.5 text-left first-of-type:bg-sky-100/6"
-    >
-      <AppIcon src={item.icon} size={36} />
-      <span className="flex-1 text-ui font-medium">{item.label}</span>
-    </button>
   );
 }

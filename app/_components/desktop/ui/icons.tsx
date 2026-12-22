@@ -34,6 +34,8 @@ function ControlIcon({ children }: { children: ReactNode }) {
       viewBox="0 0 10 10"
       fill="none"
       stroke="currentColor"
+      // Do not cut off the outline when the desktop is scaled down.
+      overflow="visible"
       aria-hidden="true"
     >
       {children}
@@ -138,6 +140,12 @@ export const LockIcon = (props: IconProps) => (
   <LineIcon {...props}>
     <rect x="5" y="11" width="14" height="10" rx="2" />
     <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </LineIcon>
+);
+
+export const PenIcon = (props: IconProps) => (
+  <LineIcon {...props} strokeWidth={1.8}>
+    <path d="M4 20h4L19 9l-4-4L4 16v4z" />
   </LineIcon>
 );
 

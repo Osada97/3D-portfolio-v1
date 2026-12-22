@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { BEZEL_MARGIN, SCREEN } from "../constants";
-import { Desktop } from "../../desktop/Desktop";
 
 const DESKTOP_WIDTH_PX = 1920;
 
-export const FlatScreen = () => {
+export const FlatScreen = ({ children }: { children: ReactNode }) => {
   const [zoom, setZoom] = useState(0);
 
   useEffect(() => {
@@ -25,7 +24,7 @@ export const FlatScreen = () => {
   return (
     <div className="pointer-events-none fixed inset-0 z-10 flex items-center justify-center">
       <div className="pointer-events-auto" style={{ zoom }}>
-        <Desktop />
+        {children}
       </div>
     </div>
   );

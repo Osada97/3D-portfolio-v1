@@ -44,7 +44,11 @@
   --color-glass-border: rgb(202 240 248 / 0.14);
   --color-window: #ffffff;
   --color-window-border: rgb(202 240 248 / 0.25);
-  --color-subtle: color-mix(in srgb, var(--color-ink-100), var(--color-ink-200));
+  --color-subtle: color-mix(
+    in srgb,
+    var(--color-ink-100),
+    var(--color-ink-200)
+  );
   --color-text: var(--color-ink-100);
   --color-text-muted: var(--color-sky-300);
   --color-danger: #e03131;
@@ -106,8 +110,7 @@
   --radius-small: 8px;
 
   /* Shadows */
-  --shadow-window:
-    0 30px 80px rgb(3 4 94 / 0.45), 0 0 0 1px rgb(3 4 94 / 0.06);
+  --shadow-window: 0 30px 80px rgb(3 4 94 / 0.45), 0 0 0 1px rgb(3 4 94 / 0.06);
   --shadow-popover: 0 30px 80px rgb(3 4 94 / 0.5);
   --shadow-dock: 0 16px 40px rgb(3 4 94 / 0.45);
   --shadow-card: 0 8px 24px rgb(3 4 94 / 0.08);
@@ -208,4 +211,76 @@
       transparent 70%
     ),
     var(--color-desktop);
+}
+
+/* The body of an Oread article: the HTML made from a Markdown file. */
+@layer components {
+  .prose-oread {
+    font-family: var(--font-serif);
+    font-size: var(--text-article);
+    line-height: var(--text-article--line-height);
+
+    > * + * {
+      margin-top: 20px;
+    }
+
+    h2,
+    h3 {
+      margin-top: 40px;
+      font-size: var(--text-wordmark);
+      line-height: var(--text-wordmark--line-height);
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: var(--text-headline);
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
+
+    ul,
+    ol {
+      padding-left: 28px;
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    blockquote {
+      padding-left: 20px;
+      border-left: 3px solid var(--color-accent);
+      font-style: italic;
+    }
+
+    code {
+      padding: 2px 6px;
+      border-radius: var(--radius-small);
+      background-color: var(--color-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.8em;
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 20px;
+      border-radius: var(--radius-button);
+      background-color: var(--color-ink-900);
+      color: var(--color-ink-100);
+      line-height: 1.6;
+    }
+
+    pre code {
+      padding: 0;
+      background-color: transparent;
+    }
+
+    img {
+      border-radius: var(--radius-button);
+    }
+  }
 }

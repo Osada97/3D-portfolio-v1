@@ -1,6 +1,8 @@
 "use client";
 
 import { CirrusTabsProvider } from "./apps/cirrus/CirrusTabsProvider";
+import { PostsContext } from "./apps/oread/PostsContext";
+import type { Post } from "./apps/oread/types";
 import { ClockWidget } from "./Clock";
 import { DesktopIcon } from "./DesktopIcon";
 import { APPS } from "./os/apps";
@@ -12,27 +14,29 @@ import { Taskbar } from "./taskbar/Taskbar";
 import { WeatherFlyout } from "./weather/WeatherFlyout";
 import { WindowLayer } from "./window/WindowLayer";
 
-export const Desktop = () => {
+export const Desktop = ({ posts }: { posts: Post[] }) => {
   return (
-    <OsProvider>
-      <WeatherProvider>
-        <div
-          {...{ [DESKTOP_ROOT_ATTRIBUTE]: "" }}
-          className="wallpaper relative h-270 w-480 overflow-clip font-sans text-text select-none"
-        >
-          <DesktopIcons />
-          <div className="absolute top-18 right-24">
-            <ClockWidget />
+    <PostsContext value={posts}>
+      <OsProvider>
+        <WeatherProvider>
+          <div
+            {...{ [DESKTOP_ROOT_ATTRIBUTE]: "" }}
+            className="wallpaper relative h-270 w-480 overflow-clip font-sans text-text select-none"
+          >
+            <DesktopIcons />
+            <div className="absolute top-18 right-24">
+              <ClockWidget />
+            </div>
+            <CirrusTabsProvider>
+              <WindowLayer />
+            </CirrusTabsProvider>
+            <StartMenu />
+            <WeatherFlyout />
+            <Taskbar />
           </div>
-          <CirrusTabsProvider>
-            <WindowLayer />
-          </CirrusTabsProvider>
-          <StartMenu />
-          <WeatherFlyout />
-          <Taskbar />
-        </div>
-      </WeatherProvider>
-    </OsProvider>
+        </WeatherProvider>
+      </OsProvider>
+    </PostsContext>
   );
 };
 

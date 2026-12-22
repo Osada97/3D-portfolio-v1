@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import SceneLoader from "../_components/three/SceneLoader";
+import { getPosts } from "../_lib/posts";
 
 export default async function MonitorPage({
   searchParams,
@@ -18,6 +19,6 @@ async function MonitorScene({
 }: {
   searchParams: PageProps<"/monitor">["searchParams"];
 }) {
-  const { debug } = await searchParams;
-  return <SceneLoader debug={debug === "true"} />;
+  const [{ debug }, posts] = await Promise.all([searchParams, getPosts()]);
+  return <SceneLoader debug={debug === "true"} posts={posts} />;
 }

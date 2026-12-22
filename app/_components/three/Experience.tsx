@@ -6,17 +6,23 @@ import { Monitor } from "./monitor/Monitor";
 import { DebugControls } from "./debug/DebugControls";
 import { Leva } from "leva";
 import { FlatScreen } from "./monitor/FlatScreen";
+import { Desktop } from "../desktop/Desktop";
+import type { Post } from "../desktop/apps/oread/types";
 
-export default function Experience({ debug }: { debug: boolean }) {
+export type ExperienceProps = { debug: boolean; posts: Post[] };
+
+export default function Experience({ debug, posts }: ExperienceProps) {
+  const desktop = <Desktop posts={posts} />;
+
   return (
     <>
       <Leva hidden={!debug} />
       <Canvas camera={{ fov: 40 }}>
         <Environment preset="city" />
-        <Monitor screen3D={debug} />
+        <Monitor screen={debug && desktop} />
         <DebugControls debug={debug} />
       </Canvas>
-      {!debug && <FlatScreen />}
+      {!debug && <FlatScreen>{desktop}</FlatScreen>}
     </>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { usePosts } from "../apps/oread/PostsContext";
+import { matchesText } from "../apps/oread/topics";
 import { APPS, SYSTEM_ICONS } from "../os/apps";
 import { useOsActions } from "../os/OsProvider";
 
@@ -7,35 +9,54 @@ import { useOsActions } from "../os/OsProvider";
 export type LaunchItem = {
   id: string;
   label: string;
-  icon: string;
+  /** An icon for apps, or a cover gradient for posts. */
+  art: { icon: string } | { thumbnail: number };
+  detail?: string;
   launch: () => void;
 };
 
-function matches(item: LaunchItem, query: string) {
-  return item.label.toLowerCase().includes(query);
-}
+const LATEST_COUNT = 3;
 
 /** Everything the Start menu shows, and what the search box finds. */
 export function useLauncher(query: string) {
+  const posts = usePosts();
   const { openApp, togglePopover } = useOsActions();
 
   const pinned: LaunchItem[] = [
     ...APPS.map(({ id, label, icon }) => ({
       id,
       label,
-      icon,
+      art: { icon },
       launch: () => openApp(id),
     })),
     {
       id: "weather",
       label: "Weather",
-      icon: SYSTEM_ICONS.weather,
+      art: { icon: SYSTEM_ICONS.weather },
       launch: () => togglePopover("weather"),
     },
   ];
 
-  const text = query.trim().toLowerCase();
-  const results = text ? pinned.filter((item) => matches(item, text)) : [];
+  const toItem = (post: (typeof posts)[number]): LaunchItem => ({
+    id: `post:${post.slug}`,
+    label: post.title,
+    art: { thumbnail: post.thumbnail },
+    detail: post.readTime,
+    launch: () => openApp("oread", post.slug),
+  });
 
-  return { pinned, results, searching: text !== "" };
+  const text = query.trim().toLowerCase();
+  const results = text
+    ? [
+        ...pinned.filter((item) => item.label.toLowerCase().includes(text)),
+        ...posts.filter((post) => matchesText(post, text)).map(toItem),
+      ]
+    : [];
+
+  return {
+    pinned,
+    latest: posts.slice(0, LATEST_COUNT).map(toItem),
+    results,
+    searching: text !== "",
+  };
 }
