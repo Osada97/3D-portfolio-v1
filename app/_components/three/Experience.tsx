@@ -1,6 +1,7 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
+import { createPortal } from "react-dom";
 import { Canvas } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
 import { Monitor } from "./monitor/Monitor";
@@ -8,12 +9,13 @@ import { DebugControls } from "./debug/DebugControls";
 import { Leva } from "leva";
 import { FlatScreen } from "./monitor/FlatScreen";
 import { Desktop } from "../desktop/Desktop";
-import type { Post } from "../desktop/apps/oread/types";
 
-export type ExperienceProps = { debug: boolean; posts: Post[] };
+export type ExperienceProps = { debug: boolean };
 
-export default function Experience({ debug, posts }: ExperienceProps) {
-  const desktop = <Desktop posts={posts} />;
+export default function Experience({ debug }: ExperienceProps) {
+  // Debug mode: the place on the 3D monitor where the desktop is drawn. A
+  // portal is needed, because React context does not reach inside the canvas.
+  const [screen, setScreen] = useState<HTMLElement | null>(null);
 
   return (
     <>
@@ -23,11 +25,16 @@ export default function Experience({ debug, posts }: ExperienceProps) {
       <Suspense fallback={null}>
         <Canvas camera={{ fov: 40 }}>
           <Environment preset="city" />
-          <Monitor screen={debug && desktop} />
+          <Monitor screen={debug && <div ref={setScreen} />} />
           <DebugControls debug={debug} />
         </Canvas>
       </Suspense>
-      {!debug && <FlatScreen>{desktop}</FlatScreen>}
+      {!debug && (
+        <FlatScreen>
+          <Desktop />
+        </FlatScreen>
+      )}
+      {screen && createPortal(<Desktop />, screen)}
     </>
   );
 }

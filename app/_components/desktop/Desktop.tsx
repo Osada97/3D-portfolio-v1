@@ -1,36 +1,34 @@
 "use client";
 
+import { useEffect } from "react";
 import { CirrusTabsProvider } from "./apps/cirrus/CirrusTabsProvider";
-import { PostsContext } from "./apps/oread/PostsContext";
-import type { Post } from "./apps/oread/types";
 import { BootScreen } from "./BootScreen";
 import { ClockWidget } from "./Clock";
 import { DesktopIcon } from "./DesktopIcon";
 import { APPS } from "./os/apps";
 import { useDeskSize } from "./os/deskSize";
 import { DESKTOP_ROOT_ATTRIBUTE } from "./os/desktopScale";
-import { OsProvider, useOsActions, useOsState } from "./os/OsProvider";
+import { useOsActions, useOsState } from "./os/OsProvider";
 import { WeatherProvider } from "./os/weather/WeatherProvider";
 import { StartMenu } from "./start/StartMenu";
 import { Taskbar } from "./taskbar/Taskbar";
 import { WeatherFlyout } from "./weather/WeatherFlyout";
 import { WindowLayer } from "./window/WindowLayer";
 
-export const Desktop = ({ posts }: { posts: Post[] }) => {
+export const Desktop = () => {
   return (
-    <PostsContext value={posts}>
-      <OsProvider>
-        <WeatherProvider>
-          <Screen />
-        </WeatherProvider>
-      </OsProvider>
-    </PostsContext>
+    <WeatherProvider>
+      <Screen />
+    </WeatherProvider>
   );
 };
 
 function Screen() {
   const desk = useDeskSize();
   const { focusedFullscreen } = useOsState();
+  const { fitWindows } = useOsActions();
+
+  useEffect(() => fitWindows(desk), [fitWindows, desk]);
 
   return (
     <div
