@@ -1,4 +1,4 @@
-import type { AppId } from "./apps";
+import type { SiteAppId, WindowAppId } from "./apps";
 import type { DeskSize } from "./deskSize";
 
 export type Point = { x: number; y: number };
@@ -11,37 +11,54 @@ export type WindowState = {
   maximised: boolean;
   /** In desktop pixels, or null until the window is moved. */
   position: Point | null;
-  /** What the app is showing, e.g. the slug of an Oread post. */
-  route: string | null;
 };
+
+export type SiteState = {
+  /** Open or minimised. The taskbar shows a dash under its button. */
+  running: boolean;
+  /** The last page that was open, so the taskbar can go back to it. */
+  url: string;
+};
+
+/** Where something is in the browser window, in real pixels. */
+export type Rect = Pick<DOMRect, "top" | "right" | "bottom" | "left">;
 
 /** The glass panels that open from the taskbar. Only one shows at a time. */
 export type PopoverId = "start" | "weather";
 
 export type OsState = {
-  windows: Record<AppId, WindowState>;
-  /** App ids from back to front: the last one is on top. */
-  order: AppId[];
+  windows: Record<WindowAppId, WindowState>;
+  /** Window ids from back to front: the last one is on top. */
+  order: WindowAppId[];
   popover: PopoverId | null;
   /** The app shown in focus mode: full screen, on top of everything. */
-  focusedFullscreen: AppId | null;
+  focusedFullscreen: WindowAppId | null;
+  sites: Record<SiteAppId, SiteState>;
+  /** The site that covers the desktop now, or null when you see the monitor. */
+  activeSite: SiteAppId | null;
+  /** What was clicked to open a site. The site grows out of this place. */
+  siteOrigin: Rect | null;
+  /** The address of the monitor view, to go back to from a site. */
+  sceneUrl: string;
   /** The text in the taskbar search box. */
   query: string;
 };
 
 export type OsAction =
-  | { type: "open"; id: AppId; route: string | null }
-  | { type: "tap"; id: AppId }
-  | { type: "focus"; id: AppId }
-  | { type: "minimise"; id: AppId }
-  | { type: "toggleMaximise"; id: AppId }
-  | { type: "move"; id: AppId; position: Point }
-  | { type: "navigate"; id: AppId; route: string | null }
-  | { type: "startClosing"; id: AppId }
-  | { type: "finishClosing"; id: AppId }
-  | { type: "toggleFocusMode"; id: AppId }
+  | { type: "open"; id: WindowAppId }
+  | { type: "tap"; id: WindowAppId }
+  | { type: "focus"; id: WindowAppId }
+  | { type: "minimise"; id: WindowAppId }
+  | { type: "toggleMaximise"; id: WindowAppId }
+  | { type: "move"; id: WindowAppId; position: Point }
+  | { type: "startClosing"; id: WindowAppId }
+  | { type: "finishClosing"; id: WindowAppId }
+  | { type: "toggleFocusMode"; id: WindowAppId }
   | { type: "exitFocusMode" }
   | { type: "fitWindows"; desk: DeskSize }
+  | { type: "openSite"; origin: Rect | null }
+  | { type: "visit"; url: string }
+  | { type: "quitSite"; id: SiteAppId }
   | { type: "togglePopover"; popover: PopoverId }
   | { type: "closePopover" }
   | { type: "search"; query: string };

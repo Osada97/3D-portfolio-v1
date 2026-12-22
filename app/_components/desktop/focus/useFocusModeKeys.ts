@@ -1,24 +1,20 @@
 "use client";
 
 import { useEffect } from "react";
+import { isTyping } from "../os/keyboard";
 import { useOsActions, useOsState } from "../os/OsProvider";
 import { getFocusedApp } from "../os/osReducer";
-
-function isTyping(target: EventTarget | null) {
-  return (
-    target instanceof HTMLElement &&
-    (target.isContentEditable || target.matches("input, textarea, select"))
-  );
-}
 
 /** F turns focus mode on or off for the window in front. Esc leaves it. */
 export function useFocusModeKeys() {
   const state = useOsState();
   const { toggleFocusMode, exitFocusMode } = useOsActions();
-  const { focusedFullscreen, popover } = state;
+  const { focusedFullscreen, popover, activeSite } = state;
   const appInFront = focusedFullscreen ?? getFocusedApp(state);
 
   useEffect(() => {
+    if (activeSite) return;
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && focusedFullscreen) return exitFocusMode();
 
@@ -31,5 +27,12 @@ export function useFocusModeKeys() {
 
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [focusedFullscreen, popover, appInFront, toggleFocusMode, exitFocusMode]);
+  }, [
+    activeSite,
+    focusedFullscreen,
+    popover,
+    appInFront,
+    toggleFocusMode,
+    exitFocusMode,
+  ]);
 }

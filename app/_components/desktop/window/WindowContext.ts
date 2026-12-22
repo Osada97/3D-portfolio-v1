@@ -1,9 +1,9 @@
 import { createContext, useContext } from "react";
-import type { App } from "../os/apps";
+import type { WindowApp } from "../os/apps";
 import type { useWindowDrag } from "./useWindowDrag";
 
 type WindowContextValue = {
-  app: App;
+  app: WindowApp;
   maximised: boolean;
   /** True while the app fills the whole browser. */
   inFocusMode: boolean;

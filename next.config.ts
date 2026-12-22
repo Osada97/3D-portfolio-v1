@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   // Oread posts are cached at build time, but the server may refresh them later.
   outputFileTracingIncludes: {
     "/monitor": ["./content/oread/**/*"],
+    "/oread": ["./content/oread/**/*"],
+    "/oread/*": ["./content/oread/**/*"],
   },
   turbopack: {
     rules: {

@@ -10,7 +10,7 @@ import {
 import { createPortal } from "react-dom";
 import { FocusLayer } from "../focus/FocusLayer";
 import { usePresence } from "../focus/usePresence";
-import type { App } from "../os/apps";
+import type { WindowApp } from "../os/apps";
 import { DOCK_ICON_SIZE, WINDOW_CLOSE_MS } from "../os/constants";
 import { getWorkArea, useDeskSize } from "../os/deskSize";
 import { getDockPosition } from "../os/dockPosition";
@@ -21,7 +21,7 @@ import { useWindowDrag } from "./useWindowDrag";
 import { WindowContext } from "./WindowContext";
 
 type Props = {
-  app: App;
+  app: WindowApp;
   state: WindowState;
   /** 0 is the back-most window. */
   layer: number;

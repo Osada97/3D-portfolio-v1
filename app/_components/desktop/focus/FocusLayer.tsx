@@ -7,9 +7,6 @@ import { useOsActions } from "../os/OsProvider";
 import { AppIcon } from "../ui/AppIcon";
 import { moveKeepingState } from "./moveKeepingState";
 
-/** Put this on the part of an app that should get the arrow keys. */
-export const FOCUS_TARGET = { "data-focus-target": "" };
-
 type Props = {
   app: App;
   /** The element that holds the running app. */
@@ -41,11 +38,8 @@ export function FocusLayer({ app, content, home, leaving }: Props) {
     };
   }, [content, home]);
 
-  // Move the keyboard here, so the arrow keys scroll the page.
-  useEffect(() => {
-    const target = content.querySelector<HTMLElement>("[data-focus-target]");
-    (target ?? panel.current)?.focus({ preventScroll: true });
-  }, [content]);
+  // Move the keyboard here, because the desktop behind is switched off.
+  useEffect(() => panel.current?.focus({ preventScroll: true }), []);
 
   return createPortal(
     <div

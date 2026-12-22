@@ -2,7 +2,7 @@
 
 import { APP_COMPONENTS } from "../apps";
 import { useFocusModeKeys } from "../focus/useFocusModeKeys";
-import { APPS } from "../os/apps";
+import { WINDOW_APPS } from "../os/apps";
 import { useOsState } from "../os/OsProvider";
 import { Window } from "./Window";
 
@@ -13,7 +13,7 @@ export function WindowLayer() {
 
   return (
     <div className="absolute inset-0 isolate pointer-events-none *:pointer-events-auto">
-      {APPS.filter((app) => windows[app.id].open).map((app) => {
+      {WINDOW_APPS.filter((app) => windows[app.id].open).map((app) => {
         const AppComponent = APP_COMPONENTS[app.id];
         return (
           <Window
@@ -23,7 +23,7 @@ export function WindowLayer() {
             layer={order.indexOf(app.id)}
             inFocusMode={focusedFullscreen === app.id}
           >
-            <AppComponent route={windows[app.id].route} />
+            <AppComponent />
           </Window>
         );
       })}

@@ -1,4 +1,4 @@
-import type { Post } from "./types";
+import type { PostSummary } from "./types";
 
 export const ALL_TOPICS = "For you";
 
@@ -19,19 +19,19 @@ const WIDER_TOPICS: Record<string, string[]> = {
   "3D": ["3D", "Blender", "Three.js", "React Three Fiber"],
 };
 
-function isInTopic(post: Post, topic: string) {
+function isInTopic(post: PostSummary, topic: string) {
   if (topic === ALL_TOPICS) return true;
   return (WIDER_TOPICS[topic] ?? [topic]).includes(post.tag);
 }
 
 /** True when the title, subtitle or tag contains the text. */
-export function matchesText(post: Post, text: string) {
+export function matchesText(post: PostSummary, text: string) {
   return [post.title, post.subtitle, post.tag].some((field) =>
     field.toLowerCase().includes(text.trim().toLowerCase()),
   );
 }
 
-export function filterPosts(posts: Post[], topic: string, text: string) {
+export function filterPosts(posts: PostSummary[], topic: string, text: string) {
   return posts.filter(
     (post) => isInTopic(post, topic) && matchesText(post, text),
   );

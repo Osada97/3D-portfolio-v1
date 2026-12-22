@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import {
   createContext,
   useContext,
@@ -7,27 +8,49 @@ import {
   useReducer,
   type ReactNode,
 } from "react";
-import type { AppId } from "./apps";
+import { getApp, type AppId, type SiteAppId, type WindowAppId } from "./apps";
 import { WINDOW_CLOSE_MS } from "./constants";
 import type { DeskSize } from "./deskSize";
 import { prefersReducedMotion } from "./motion";
 import { createInitialState, osReducer } from "./osReducer";
 import type { OsAction, OsState, Point, PopoverId } from "./types";
 
-function createActions(dispatch: (action: OsAction) => void) {
+type OpenOptions = {
+  /** The element that was clicked. A site grows out of it. */
+  from?: Element;
+  /** The page of a site to open, instead of its home page. */
+  url?: string;
+};
+
+function createActions(
+  dispatch: (action: OsAction) => void,
+  router: ReturnType<typeof useRouter>,
+) {
   return {
-    /** Opens an app. `route` says what to show; null is the app's home. */
-    openApp: (id: AppId, route: string | null = null) =>
-      dispatch({ type: "open", id, route }),
-    tapApp: (id: AppId) => dispatch({ type: "tap", id }),
-    focusApp: (id: AppId) => dispatch({ type: "focus", id }),
-    minimiseApp: (id: AppId) => dispatch({ type: "minimise", id }),
-    toggleMaximise: (id: AppId) => dispatch({ type: "toggleMaximise", id }),
-    moveWindow: (id: AppId, position: Point) =>
+    /** Opens a window, or goes to the address of a site. */
+    openApp: (id: AppId, { from, url }: OpenOptions = {}) => {
+      const app = getApp(id);
+      if (app.presentation === "window") {
+        dispatch({ type: "open", id: app.id });
+        return;
+      }
+      const origin = from?.getBoundingClientRect() ?? null;
+      dispatch({ type: "openSite", origin });
+      router.push(url ?? app.route);
+    },
+    /** Tells the OS which address the browser shows now. */
+    visit: (url: string) => dispatch({ type: "visit", url }),
+    /** Forgets a site, so its taskbar button is off again. */
+    quitSite: (id: SiteAppId) => dispatch({ type: "quitSite", id }),
+    tapApp: (id: WindowAppId) => dispatch({ type: "tap", id }),
+    focusApp: (id: WindowAppId) => dispatch({ type: "focus", id }),
+    minimiseApp: (id: WindowAppId) => dispatch({ type: "minimise", id }),
+    toggleMaximise: (id: WindowAppId) =>
+      dispatch({ type: "toggleMaximise", id }),
+    moveWindow: (id: WindowAppId, position: Point) =>
       dispatch({ type: "move", id, position }),
-    navigate: (id: AppId, route: string | null) =>
-      dispatch({ type: "navigate", id, route }),
-    toggleFocusMode: (id: AppId) => dispatch({ type: "toggleFocusMode", id }),
+    toggleFocusMode: (id: WindowAppId) =>
+      dispatch({ type: "toggleFocusMode", id }),
     exitFocusMode: () => dispatch({ type: "exitFocusMode" }),
     /** Call this when the desktop changes size. */
     fitWindows: (desk: DeskSize) => dispatch({ type: "fitWindows", desk }),
@@ -36,7 +59,7 @@ function createActions(dispatch: (action: OsAction) => void) {
     closePopover: () => dispatch({ type: "closePopover" }),
     search: (query: string) => dispatch({ type: "search", query }),
     /** Plays the fade-out first, then removes the window. */
-    closeApp: (id: AppId) => {
+    closeApp: (id: WindowAppId) => {
       dispatch({ type: "startClosing", id });
       setTimeout(
         () => dispatch({ type: "finishClosing", id }),
@@ -55,7 +78,8 @@ const ActionsContext = createContext<OsActions | null>(null);
 
 export function OsProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(osReducer, null, createInitialState);
-  const actions = useMemo(() => createActions(dispatch), []);
+  const router = useRouter();
+  const actions = useMemo(() => createActions(dispatch, router), [router]);
 
   return (
     <ActionsContext value={actions}>

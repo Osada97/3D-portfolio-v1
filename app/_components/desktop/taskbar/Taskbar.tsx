@@ -1,7 +1,7 @@
 "use client";
 
 import { TaskbarClock } from "../Clock";
-import { APPS, SYSTEM_ICONS } from "../os/apps";
+import { APPS, SYSTEM_ICONS, type App } from "../os/apps";
 import { useOsActions, useOsState } from "../os/OsProvider";
 import { getFocusedApp } from "../os/osReducer";
 import { AppIcon } from "../ui/AppIcon";
@@ -25,7 +25,6 @@ export function Taskbar() {
 function Dock() {
   const state = useOsState();
   const { togglePopover } = useOsActions();
-  const focused = getFocusedApp(state);
 
   return (
     <nav
@@ -44,15 +43,39 @@ function Dock() {
       <SearchBox />
       <div className="mx-1 h-7 w-px bg-glass-border" />
       {APPS.map((app) => (
-        <AppButton
-          key={app.id}
-          app={app}
-          open={state.windows[app.id].open}
-          minimised={state.windows[app.id].minimised}
-          focused={focused === app.id}
-        />
+        <DockItem key={app.id} app={app} />
       ))}
     </nav>
+  );
+}
+
+function DockItem({ app }: { app: App }) {
+  const state = useOsState();
+  const { openApp, tapApp } = useOsActions();
+
+  if (app.presentation === "site") {
+    const { running, url } = state.sites[app.id];
+    return (
+      <AppButton
+        app={app}
+        open={running}
+        focused={state.activeSite === app.id}
+        onClick={({ currentTarget }) =>
+          openApp(app.id, { from: currentTarget, url })
+        }
+      />
+    );
+  }
+
+  const { open, minimised } = state.windows[app.id];
+  return (
+    <AppButton
+      app={app}
+      open={open}
+      minimised={minimised}
+      focused={getFocusedApp(state) === app.id}
+      onClick={() => tapApp(app.id)}
+    />
   );
 }
 

@@ -1,11 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { CirrusTabsProvider } from "./apps/cirrus/CirrusTabsProvider";
 import { BootScreen } from "./BootScreen";
 import { ClockWidget } from "./Clock";
 import { DesktopIcon } from "./DesktopIcon";
-import { APPS } from "./os/apps";
+import { APPS, SITE_APPS } from "./os/apps";
 import { useDeskSize } from "./os/deskSize";
 import { DESKTOP_ROOT_ATTRIBUTE } from "./os/desktopScale";
 import { useOsActions, useOsState } from "./os/OsProvider";
@@ -55,6 +56,13 @@ function Screen() {
 
 function DesktopIcons() {
   const { openApp } = useOsActions();
+  const router = useRouter();
+
+  // Load the sites early, so they open without waiting.
+  useEffect(
+    () => SITE_APPS.forEach(({ route }) => router.prefetch(route)),
+    [router],
+  );
 
   return (
     <div className="absolute top-7 left-7 flex flex-col gap-3">
@@ -63,7 +71,7 @@ function DesktopIcons() {
           key={app.id}
           label={app.label}
           icon={app.icon}
-          onOpen={() => openApp(app.id)}
+          onOpen={(from) => openApp(app.id, { from })}
         />
       ))}
     </div>

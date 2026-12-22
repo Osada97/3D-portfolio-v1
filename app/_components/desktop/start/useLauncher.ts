@@ -1,6 +1,7 @@
 "use client";
 
 import { usePosts } from "../apps/oread/PostsContext";
+import { getPostUrl } from "../apps/oread/routes";
 import { matchesText } from "../apps/oread/topics";
 import { APPS, SYSTEM_ICONS } from "../os/apps";
 import { useOsActions } from "../os/OsProvider";
@@ -12,7 +13,8 @@ export type LaunchItem = {
   /** An icon for apps, or a cover gradient for posts. */
   art: { icon: string } | { thumbnail: number };
   detail?: string;
-  launch: () => void;
+  /** `from` is the element that was used, so a site can grow out of it. */
+  launch: (from: Element) => void;
 };
 
 const LATEST_COUNT = 3;
@@ -27,7 +29,7 @@ export function useLauncher(query: string) {
       id,
       label,
       art: { icon },
-      launch: () => openApp(id),
+      launch: (from: Element) => openApp(id, { from }),
     })),
     {
       id: "weather",
@@ -42,7 +44,7 @@ export function useLauncher(query: string) {
     label: post.title,
     art: { thumbnail: post.thumbnail },
     detail: post.readTime,
-    launch: () => openApp("oread", post.slug),
+    launch: (from) => openApp("oread", { from, url: getPostUrl(post.slug) }),
   });
 
   const text = query.trim().toLowerCase();

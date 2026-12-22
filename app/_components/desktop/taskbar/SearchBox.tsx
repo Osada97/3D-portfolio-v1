@@ -22,7 +22,7 @@ export function SearchBox() {
         onChange={(event) => search(event.target.value)}
         onClick={() => search(query)}
         onKeyDown={(event) => {
-          if (event.key === "Enter") results[0]?.launch();
+          if (event.key === "Enter") results[0]?.launch(event.currentTarget);
         }}
         placeholder="Search"
         aria-label="Search apps and posts"

@@ -1,5 +1,5 @@
 import { Ozora } from "../_components/Ozora";
-import { getPosts } from "../_lib/posts";
+import { getPostSummaries } from "../_lib/posts";
 
 /**
  * Holds the 3D scene and the desktop. Next.js keeps a layout when you move
@@ -7,5 +7,5 @@ import { getPosts } from "../_lib/posts";
  * stay open. The pages are drawn on top of the scene.
  */
 export default async function OzoraLayout({ children }: LayoutProps<"/">) {
-  return <Ozora posts={await getPosts()}>{children}</Ozora>;
+  return <Ozora posts={await getPostSummaries()}>{children}</Ozora>;
 }

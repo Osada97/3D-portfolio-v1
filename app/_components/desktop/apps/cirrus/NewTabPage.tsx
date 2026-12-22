@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import { getApp } from "../../os/apps";
 import { useOsActions } from "../../os/OsProvider";
 import { PROFILE } from "../../profile";
@@ -30,7 +30,10 @@ export function NewTabPage({ onVisit }: Props) {
       <SearchForm onVisit={onVisit} />
 
       <div className="flex flex-wrap justify-center gap-4">
-        <QuickLink label="Oread" onClick={() => openApp("oread")}>
+        <QuickLink
+          label="Oread"
+          onClick={(event) => openApp("oread", { from: event.currentTarget })}
+        >
           <AppIcon src={getApp("oread").icon} size={40} />
         </QuickLink>
         <QuickLink
@@ -83,7 +86,7 @@ function SearchForm({ onVisit }: Props) {
 
 type QuickLinkProps = {
   label: string;
-  onClick: () => void;
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void;
   children: ReactNode;
 };
 

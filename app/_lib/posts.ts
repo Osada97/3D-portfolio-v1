@@ -3,12 +3,15 @@ import path from "node:path";
 import matter from "gray-matter";
 import { Marked, Renderer } from "marked";
 import { cacheLife } from "next/cache";
-import type { Post } from "../_components/desktop/apps/oread/types";
+import type {
+  Post,
+  PostSummary,
+} from "../_components/desktop/apps/oread/types";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "oread");
 const WORDS_PER_MINUTE = 200;
 
-// Links open in a new tab, so a reader never loses the desktop.
+// Links open in a new tab, so a reader never loses OZORA.
 const markdown = new Marked({
   renderer: {
     link(token) {
@@ -37,10 +40,25 @@ export async function getPosts(): Promise<Post[]> {
     .map(({ date, ...post }, index) => ({
       ...post,
       date: formatDate(date),
+      isoDate: date.toISOString().slice(0, 10),
       // Counted from the oldest, so a new post never recolours the others.
       thumbnail: index,
     }))
     .reverse();
+}
+
+/** The posts without their text, so lists do not send it to the browser. */
+export async function getPostSummaries(): Promise<PostSummary[]> {
+  const posts = await getPosts();
+  return posts.map((post) => {
+    const summary: PostSummary & { html?: string } = { ...post };
+    delete summary.html;
+    return summary;
+  });
+}
+
+export async function getPost(slug: string): Promise<Post | undefined> {
+  return (await getPosts()).find((post) => post.slug === slug);
 }
 
 async function readPost(file: string) {

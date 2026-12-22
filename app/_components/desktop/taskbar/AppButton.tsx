@@ -1,27 +1,32 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import type { App } from "../os/apps";
 import { DOCK_ICON_SIZE } from "../os/constants";
 import { DOCK_BUTTON_ATTRIBUTE } from "../os/dockPosition";
-import { useOsActions } from "../os/OsProvider";
 import { AppIcon } from "../ui/AppIcon";
 
 type Props = {
   app: App;
   open: boolean;
-  minimised: boolean;
+  minimised?: boolean;
   focused: boolean;
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void;
 };
 
-export function AppButton({ app, open, minimised, focused }: Props) {
-  const { tapApp } = useOsActions();
-
+export function AppButton({
+  app,
+  open,
+  minimised = false,
+  focused,
+  onClick,
+}: Props) {
   return (
     <button
       {...{ [DOCK_BUTTON_ATTRIBUTE]: app.id }}
       aria-label={app.label}
       aria-pressed={focused}
-      onClick={() => tapApp(app.id)}
+      onClick={onClick}
       className={`pressable relative flex size-12 items-center justify-center rounded-button ${
         focused ? "bg-sky-100/12" : ""
       }`}

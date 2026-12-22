@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type PointerEvent } from "react";
-import type { App } from "../os/apps";
+import type { WindowApp } from "../os/apps";
 import { useDeskSize } from "../os/deskSize";
 import { getDesktopScale } from "../os/desktopScale";
 import { useOsActions } from "../os/OsProvider";
@@ -21,7 +21,11 @@ export function isOnControl(target: EventTarget) {
  * Drags a window by its title bar. The live position stays in this hook, so
  * only the window's frame re-renders; the OS state is updated on release.
  */
-export function useWindowDrag(app: App, position: Point, maximised: boolean) {
+export function useWindowDrag(
+  app: WindowApp,
+  position: Point,
+  maximised: boolean,
+) {
   const { moveWindow } = useOsActions();
   const desk = useDeskSize();
   const drag = useRef<Drag | null>(null);

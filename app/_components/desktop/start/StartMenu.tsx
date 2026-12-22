@@ -1,6 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { Thumbnail } from "../apps/oread/PostParts";
+import { usePosts } from "../apps/oread/PostsContext";
+import { getPostUrl } from "../apps/oread/routes";
 import { useOsState } from "../os/OsProvider";
 import { useNow } from "../os/useNow";
 import { PROFILE } from "../profile";
@@ -24,6 +28,15 @@ function StartPanel() {
   const { query } = useOsState();
   const { pinned, latest, results, searching } = useLauncher(query);
   const now = useNow();
+  const posts = usePosts();
+  const router = useRouter();
+
+  // Load the posts while the menu is open, so a click shows one at once.
+  useEffect(() => {
+    posts.forEach(({ slug }) =>
+      router.prefetch(getPostUrl(slug), { kind: "full" }),
+    );
+  }, [posts, router]);
 
   return (
     <Popover
@@ -72,7 +85,7 @@ function PinnedApps({ items }: { items: LaunchItem[] }) {
       {items.map((item) => (
         <button
           key={item.id}
-          onClick={item.launch}
+          onClick={(event) => item.launch(event.currentTarget)}
           className="pressable flex h-26 flex-col items-center justify-center gap-2.5 rounded-pill bg-sky-100/6 text-label font-medium"
         >
           <LaunchArt art={item.art} size={44} />
@@ -101,7 +114,7 @@ function LaunchList({ title, items, emptyText }: LaunchListProps) {
       {items.map((item) => (
         <button
           key={item.id}
-          onClick={item.launch}
+          onClick={(event) => item.launch(event.currentTarget)}
           className="pressable flex items-center gap-3 rounded-button px-3 py-2.5 text-left"
         >
           <LaunchArt art={item.art} size={36} />
