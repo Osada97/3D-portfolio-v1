@@ -1,19 +1,22 @@
-import { APPS, type AppId } from "./apps";
+import { APPS, getApp, type App, type AppId } from "./apps";
 import type { OsAction, OsState, WindowState } from "./types";
 import { fitPosition } from "./windowFrame";
 
+/** How a window is while it is closed, and so how it starts when it opens. */
+function getClosedWindow(app: App) {
+  return {
+    open: false,
+    closing: false,
+    minimised: false,
+    maximised: app.window.startMaximised,
+  };
+}
+
 export function createInitialState(): OsState {
   const windows = Object.fromEntries(
-    APPS.map(({ id }) => [
-      id,
-      {
-        open: false,
-        closing: false,
-        minimised: false,
-        maximised: false,
-        position: null,
-        route: null,
-      },
+    APPS.map((app) => [
+      app.id,
+      { ...getClosedWindow(app), position: null, route: null },
     ]),
   ) as OsState["windows"];
 
@@ -116,12 +119,7 @@ export function osReducer(state: OsState, action: OsAction): OsState {
     // Ignored if the app was opened again while it was fading out.
     case "finishClosing":
       if (!state.windows[action.id].closing) return state;
-      return update(state, action.id, {
-        open: false,
-        closing: false,
-        minimised: false,
-        maximised: false,
-      });
+      return update(state, action.id, getClosedWindow(getApp(action.id)));
 
     case "toggleFocusMode":
       if (state.focusedFullscreen === action.id) return leaveFocusMode(state);

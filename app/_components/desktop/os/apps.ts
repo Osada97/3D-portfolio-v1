@@ -7,6 +7,8 @@ type AppConfig = {
    * is half of it). maxWidth and maxHeight are in desktop pixels.
    */
   window: {
+    /** True: opens filling the desktop. False: opens at the size below. */
+    startMaximised: boolean;
     x: number;
     y: number;
     width: number;
@@ -23,6 +25,7 @@ export const APPS = [
     label: "Oread",
     icon: "/desktop/icons/oread.png",
     window: {
+      startMaximised: true,
       x: 0.156,
       y: 0.056,
       width: 0.8,
@@ -36,6 +39,7 @@ export const APPS = [
     label: "Cirrus",
     icon: "/desktop/icons/cirrus.png",
     window: {
+      startMaximised: false,
       x: 0.094,
       y: 0.083,
       width: 0.7,

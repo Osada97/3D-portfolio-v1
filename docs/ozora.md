@@ -157,6 +157,7 @@ As an example, here is a Notes app.
   label: "Notes",
   icon: "/desktop/icons/notes.png",
   window: {
+    startMaximised: false,
     x: 0.2,
     y: 0.1,
     width: 0.5,
@@ -166,6 +167,8 @@ As an example, here is a Notes app.
   },
 },
 ```
+
+`startMaximised: true` makes the app open filling the whole desktop, as Oread does. The other values are then its size after you click Restore.
 
 The first four numbers are shares of the desktop, so `0.5` is half of it. The last two are limits in pixels.
 
