@@ -24,6 +24,7 @@ app/
       profile.ts            Your name, job, bio and links
       os/                   State and logic: apps, windows, weather, time
       window/               The window frame, title bar and dragging
+      focus/                Focus mode: one app fills the browser
       taskbar/              The three pills at the bottom
       start/                The Start menu and its search
       weather/              The weather flyout
@@ -50,6 +51,7 @@ All windows are described by one object, `OsState`, in `os/types.ts`:
   },
   order: ["cirrus", "oread"], // back to front, so Oread is on top
   popover: null,              // or "start" or "weather"
+  focusedFullscreen: null,    // the app in focus mode, such as "oread"
   query: "",                  // the text in the search box
 }
 ```
@@ -69,25 +71,55 @@ Some details that are good to know:
 
 - **Which window is in front?** The last visible one in `order`. Bringing a window forward moves its id to the end of the list.
 - **Closing has two steps.** `startClosing` plays the fade-out. After 160ms, `finishClosing` removes the window.
+- **`position` starts as `null`.** This means "nobody has moved the window yet", so it opens at the place set in `os/apps.ts`.
 - **`route` says what an app is showing.** Oread uses it for the open post. `openApp("oread", "designing-ozora")` opens that post, and `openApp("oread")` opens the feed.
 - **Minimised windows are hidden, not removed.** This is why they remember what you were doing. The window shrinks into its taskbar button with a CSS transition (`window-minimised` in `globals.css`), and `os/dockPosition.ts` finds where the button is.
 
-## 3. How the screen stays sharp, and why dragging divides by the scale
+## 3. How the screen stays sharp and easy to read
 
-The desktop is always built at **1920 × 1080 pixels**. Your browser window is usually a different size, so the desktop must be scaled to fit the monitor.
+The desktop is a page that must fit inside the monitor's screen. `three/monitor/FlatScreen.tsx` does this in two steps. It chooses a desktop size, and then it scales that desktop with the CSS `zoom` property.
 
-`three/monitor/FlatScreen.tsx` works out how wide the monitor's screen is in the browser window. Then it sets the CSS `zoom` property:
+### Step 1: choose the desktop size (auto UI scale)
+
+A real computer uses a lower resolution on a small screen, so the text does not become tiny. OZORA does the same:
 
 ```
-zoom = width of the screen on the page / 1920
+screenPx = width of the monitor's screen on the page
+
+W    = screenPx / 0.9, but never less than 1280 or more than 1920
+H    = W × 9 / 16
+zoom = screenPx / W
 ```
+
+For example:
+
+| Browser window | Desktop size (W × H) | Zoom  |
+| -------------- | -------------------- | ----- |
+| 1920 × 1080    | 1920 × 1080          | 0.943 |
+| 1440 × 900     | 1509 × 849           | 0.9   |
+| 1366 × 768     | 1431 × 805           | 0.9   |
+| 1024 × 768     | 1280 × 720           | 0.755 |
+
+So the zoom stays close to `0.9`, and a smaller browser window gets a smaller desktop instead of smaller text. The three numbers (`0.9`, `1280` and `1920`) are in `three/constants.ts`.
+
+The rest of the desktop has to work at any size:
+
+- `useDeskSize()` from `os/deskSize.ts` gives a component the current `width` and `height`.
+- Windows use a **share** of the desktop, such as `width: 0.7` for 70%. `os/windowFrame.ts` turns the shares into pixels, and keeps every window on the desktop when the size changes.
+- On very small screens the zoom goes below `0.9`. The text sizes in `globals.css` then grow a little, so the text in windows is never smaller than about 13px on your screen.
+
+The debug view always uses 1920 × 1080, because there the desktop is part of the 3D scene.
+
+### Step 2: scale it with `zoom`
 
 A 3D transform can draw the page as a picture first and then resize the picture, which makes text blurry. `zoom` is different: the browser lays out the page again and draws the letters at their final size, so they stay sharp. The debug view does use a 3D transform, because there the desktop has to turn with the monitor.
+
+### Why dragging divides by the scale
 
 Scaling causes one problem. The mouse moves in **screen pixels**, but a window's position is in **desktop pixels**. If the zoom is `0.5`, moving the mouse 100 screen pixels should move the window 200 desktop pixels. So the movement is divided by the scale:
 
 ```ts
-scale = desktopRoot.getBoundingClientRect().width / 1920;
+scale = desktopRoot.getBoundingClientRect().width / W;
 x = startX + (mouseX - mouseStartX) / scale;
 ```
 
@@ -95,7 +127,25 @@ x = startX + (mouseX - mouseStartX) / scale;
 
 The code is in `os/desktopScale.ts` and `window/useWindowDrag.ts`. The drag uses **pointer capture**, which means the title bar keeps getting mouse events even when the mouse moves off it.
 
-## 4. Add a new app in 3 steps
+## 4. How focus mode works
+
+Focus mode shows one app over the whole browser window at zoom 1, so it is comfortable to read. To start it, use the button with two arrows in the title bar, "Read in focus" in an Oread post, or the `F` key. To leave, use "Exit focus", `Esc` or `F`.
+
+The state is one value, `focusedFullscreen`. It holds the id of the app, or `null`.
+
+The hard part is that the app must not lose anything: the open post, the scroll position, the Cirrus tabs. If React removed the app from the window and built it again somewhere else, all of that would start from zero. So the app is **moved**, not built again:
+
+1. When a window opens, `window/Window.tsx` makes one empty `<div>`. It draws the app into this `<div>` with a **portal**. A portal lets React draw into an element in another part of the page.
+2. In focus mode, `focus/FocusLayer.tsx` covers the browser and moves the `<div>` into itself. React still sees the same app in the same `<div>`, so its state stays.
+3. On exit, the layer fades out and the `<div>` goes back to the window.
+
+`focus/moveKeepingState.ts` does the moving. It uses `moveBefore()`, a new browser function that keeps web pages in Cirrus loaded. Browsers that do not have it still work, but the page in Cirrus loads again.
+
+An app can check `inFocusMode` from `useWindow()` to look different in focus mode. Add `{...FOCUS_TARGET}` to the part that should scroll with the arrow keys, as `Article.tsx` does.
+
+One limit: when you click inside a website in Cirrus, that website gets the keys. `F` and `Esc` do not reach OZORA then, so use the "Exit focus" button.
+
+## 5. Add a new app in 3 steps
 
 As an example, here is a Notes app.
 
@@ -106,11 +156,20 @@ As an example, here is a Notes app.
   id: "notes",
   label: "Notes",
   icon: "/desktop/icons/notes.png",
-  window: { x: 400, y: 120, width: 800, height: 600 },
+  window: {
+    x: 0.2,
+    y: 0.1,
+    width: 0.5,
+    height: 0.6,
+    maxWidth: 900,
+    maxHeight: 640,
+  },
 },
 ```
 
-**Step 2.** Create the app in `apps/notes/Notes.tsx`. Start with a `TitleBar`. It adds dragging and the window buttons for you:
+The first four numbers are shares of the desktop, so `0.5` is half of it. The last two are limits in pixels.
+
+**Step 2.** Create the app in `apps/notes/Notes.tsx`. Start with a `TitleBar`. It adds dragging, the window buttons and focus mode for you:
 
 ```tsx
 "use client";
@@ -141,7 +200,7 @@ export const APP_COMPONENTS: Record<AppId, ComponentType<AppProps>> = {
 
 The desktop icon, the taskbar button, the Start menu and search now include the new app. If you forget step 3, TypeScript shows an error.
 
-## 5. Add a new Oread post
+## 6. Add a new Oread post
 
 Create a file in `content/oread/`, for example `my-new-post.md`:
 
@@ -167,7 +226,7 @@ Posts are read when the site is built, and then cached. This has two effects:
 - With `npm run dev`, do a **hard refresh** (Ctrl + Shift + R) to see your changes. A normal refresh can show the old text.
 - On the live site, build and deploy again to publish a post.
 
-## 6. How Cirrus shows real websites
+## 7. How Cirrus shows real websites
 
 Cirrus shows a website in an `<iframe>`, which is a page inside a page. Each website decides if it allows this, with a header called `X-Frame-Options` or `frame-ancestors`. Browsers always obey it.
 
