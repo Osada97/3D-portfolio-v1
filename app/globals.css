@@ -122,6 +122,7 @@
   --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-window-in: ozIn 0.24s var(--ease-soft);
   --animate-window-out: ozOut 0.16s ease-in forwards;
+  --animate-dock-land: ozLand 0.36s ease-out 0.24s;
   --animate-pop: ozUp 0.24s var(--ease-soft);
   --animate-fade: ozFade 0.3s ease-out;
   --animate-boot: ozBoot 1.2s ease-in-out;
@@ -140,6 +141,14 @@
     to {
       opacity: 0;
       transform: scale(0.97) translateY(12px);
+    }
+  }
+  @keyframes ozLand {
+    40% {
+      transform: scale(0.84);
+    }
+    75% {
+      transform: scale(1.08);
     }
   }
   @keyframes ozUp {
@@ -226,6 +235,34 @@
   &:has(input:focus-visible) {
     outline: 2px solid var(--color-accent);
   }
+}
+
+/*
+ * How a window moves. "minimised" describes the flight down to the taskbar,
+ * and "motion" the flight back. These are transitions, not keyframes, so a
+ * window that is clicked half-way simply turns around.
+ */
+@utility window-motion {
+  transition:
+    left 0.22s,
+    top 0.22s,
+    width 0.22s,
+    height 0.22s,
+    border-radius 0.22s,
+    translate 0.36s var(--ease-soft),
+    scale 0.36s var(--ease-soft),
+    opacity 0.16s ease-out;
+}
+
+@utility window-minimised {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 0.34s cubic-bezier(0.5, 0, 0.3, 1),
+    scale 0.34s cubic-bezier(0.35, 0, 0.2, 1),
+    opacity 0.34s cubic-bezier(0.7, 0, 0.9, 0.4),
+    visibility 0.34s;
 }
 
 /* The desktop background: three soft glows on navy. */

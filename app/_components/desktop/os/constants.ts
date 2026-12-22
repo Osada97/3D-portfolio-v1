@@ -8,6 +8,9 @@ export const WORK_AREA = {
   height: DESKTOP_HEIGHT - 96,
 };
 
+/** The size of an app icon in the taskbar. */
+export const DOCK_ICON_SIZE = 34;
+
 /** How much of a window must stay on screen, so it can be dragged back. */
 export const MIN_VISIBLE = { x: 160, y: 46 };
 

@@ -1,16 +1,24 @@
 "use client";
 
 import type { App } from "../os/apps";
+import { DOCK_ICON_SIZE } from "../os/constants";
+import { DOCK_BUTTON_ATTRIBUTE } from "../os/dockPosition";
 import { useOsActions } from "../os/OsProvider";
 import { AppIcon } from "../ui/AppIcon";
 
-type Props = { app: App; open: boolean; focused: boolean };
+type Props = {
+  app: App;
+  open: boolean;
+  minimised: boolean;
+  focused: boolean;
+};
 
-export function AppButton({ app, open, focused }: Props) {
+export function AppButton({ app, open, minimised, focused }: Props) {
   const { tapApp } = useOsActions();
 
   return (
     <button
+      {...{ [DOCK_BUTTON_ATTRIBUTE]: app.id }}
       aria-label={app.label}
       aria-pressed={focused}
       onClick={() => tapApp(app.id)}
@@ -18,7 +26,10 @@ export function AppButton({ app, open, focused }: Props) {
         focused ? "bg-sky-100/12" : ""
       }`}
     >
-      <AppIcon src={app.icon} size={34} />
+      {/* The icon gives a small bounce as the window lands in it. */}
+      <span className={minimised ? "animate-dock-land" : ""}>
+        <AppIcon src={app.icon} size={DOCK_ICON_SIZE} />
+      </span>
       {open && (
         <span
           className={`absolute bottom-px left-1/2 h-0.75 -translate-x-1/2 rounded-full transition-[width] duration-200 ${

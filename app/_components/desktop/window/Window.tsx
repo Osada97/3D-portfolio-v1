@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import type { App } from "../os/apps";
-import { WORK_AREA } from "../os/constants";
+import { DOCK_ICON_SIZE, WORK_AREA } from "../os/constants";
+import { getDockPosition } from "../os/dockPosition";
 import { useOsActions } from "../os/OsProvider";
 import type { WindowState } from "../os/types";
 import { useWindowDrag } from "./useWindowDrag";
@@ -27,6 +28,15 @@ export function Window({ app, state, layer, children }: Props) {
   );
   const frame = useRef<HTMLElement>(null);
 
+  // A minimised window flies to its taskbar button, so find out where that is.
+  useLayoutEffect(() => {
+    const element = frame.current;
+    const dock = element && getDockPosition(element, app.id);
+    if (!dock) return;
+    element.style.setProperty("--dock-x", `${dock.x}px`);
+    element.style.setProperty("--dock-y", `${dock.y}px`);
+  }, [app.id, minimised]);
+
   // Move the keyboard into a window when it appears.
   useEffect(() => {
     if (!minimised) frame.current?.focus({ preventScroll: true });
@@ -37,21 +47,25 @@ export function Window({ app, state, layer, children }: Props) {
     ? { left: 0, top: 0, ...WORK_AREA }
     : { left: position.x, top: position.y, width, height };
 
+  // From the centre of the window to the button, shrinking to the icon's size.
+  const minimisedStyle = {
+    translate: `calc(var(--dock-x) - ${box.left + box.width / 2}px) calc(var(--dock-y) - ${box.top + box.height / 2}px)`,
+    scale: DOCK_ICON_SIZE / box.width,
+  };
+
   return (
     <section
       ref={frame}
       tabIndex={-1}
-      hidden={minimised}
+      inert={minimised}
       aria-label={app.label}
       onPointerDown={() => focusApp(app.id)}
       onFocus={() => focusApp(app.id)}
-      style={{ ...box, zIndex: layer }}
+      style={{ ...box, zIndex: layer, ...(minimised && minimisedStyle) }}
       className={`absolute flex flex-col overflow-clip border border-window-border bg-window text-ink-900 shadow-window outline-none ${
         maximised ? "rounded-none" : "rounded-window"
       } ${closing ? "animate-window-out" : "animate-window-in"} ${
-        dragging
-          ? ""
-          : "transition-[left,top,width,height,border-radius] duration-220"
+        dragging ? "" : minimised ? "window-minimised" : "window-motion"
       }`}
     >
       <WindowContext value={{ app, maximised, dragHandlers: handlers }}>

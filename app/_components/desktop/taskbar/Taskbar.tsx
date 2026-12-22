@@ -48,6 +48,7 @@ function Dock() {
           key={app.id}
           app={app}
           open={state.windows[app.id].open}
+          minimised={state.windows[app.id].minimised}
           focused={focused === app.id}
         />
       ))}
