@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
 import { Monitor } from "./monitor/Monitor";
@@ -17,11 +18,15 @@ export default function Experience({ debug, posts }: ExperienceProps) {
   return (
     <>
       <Leva hidden={!debug} />
-      <Canvas camera={{ fov: 40 }}>
-        <Environment preset="city" />
-        <Monitor screen={debug && desktop} />
-        <DebugControls debug={debug} />
-      </Canvas>
+      {/* The canvas pauses while its model loads. Without its own boundary,
+          React would hide the desktop as well until the model is ready. */}
+      <Suspense fallback={null}>
+        <Canvas camera={{ fov: 40 }}>
+          <Environment preset="city" />
+          <Monitor screen={debug && desktop} />
+          <DebugControls debug={debug} />
+        </Canvas>
+      </Suspense>
       {!debug && <FlatScreen>{desktop}</FlatScreen>}
     </>
   );
