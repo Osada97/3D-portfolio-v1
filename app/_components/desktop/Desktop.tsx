@@ -3,6 +3,7 @@
 import { CirrusTabsProvider } from "./apps/cirrus/CirrusTabsProvider";
 import { PostsContext } from "./apps/oread/PostsContext";
 import type { Post } from "./apps/oread/types";
+import { BootScreen } from "./BootScreen";
 import { ClockWidget } from "./Clock";
 import { DesktopIcon } from "./DesktopIcon";
 import { APPS } from "./os/apps";
@@ -33,6 +34,7 @@ export const Desktop = ({ posts }: { posts: Post[] }) => {
             <StartMenu />
             <WeatherFlyout />
             <Taskbar />
+            <BootScreen />
           </div>
         </WeatherProvider>
       </OsProvider>

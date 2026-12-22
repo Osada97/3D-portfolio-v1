@@ -102,6 +102,8 @@
   --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.8px;
 
+  --tracking-boot: 12px;
+
   /* Corners */
   --radius-popover: 24px;
   --radius-window: 18px;
@@ -122,6 +124,7 @@
   --animate-window-out: ozOut 0.16s ease-in forwards;
   --animate-pop: ozUp 0.24s var(--ease-soft);
   --animate-fade: ozFade 0.3s ease-out;
+  --animate-boot: ozBoot 1.2s ease-in-out;
 
   @keyframes ozIn {
     from {
@@ -147,6 +150,14 @@
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+  @keyframes ozBoot {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
   @keyframes ozFade {
