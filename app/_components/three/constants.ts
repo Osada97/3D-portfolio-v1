@@ -6,3 +6,10 @@ export const SCREEN = {
 };
 
 export const BEZEL_MARGIN = 1.06;
+
+// Auto UI scale: the zoom to aim for. Closer to 1 means bigger, easier text.
+export const UI_ZOOM_TARGET = 0.9;
+// The desktop never gets narrower than this, or the windows would not fit.
+export const MIN_DESK_WIDTH = 1280;
+// The desktop never gets wider than this: it is the size of the design.
+export const MAX_DESK_WIDTH = 1920;

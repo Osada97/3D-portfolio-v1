@@ -1,28 +1,79 @@
-import { APPS } from "./app";
-import { Clock } from "./Clock";
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { CirrusTabsProvider } from "./apps/cirrus/CirrusTabsProvider";
+import { BootScreen } from "./BootScreen";
+import { ClockWidget } from "./Clock";
 import { DesktopIcon } from "./DesktopIcon";
-import { Taskbar } from "./Taskbar";
+import { APPS, SITE_APPS } from "./os/apps";
+import { useDeskSize } from "./os/deskSize";
+import { DESKTOP_ROOT_ATTRIBUTE } from "./os/desktopScale";
+import { useOsActions, useOsState } from "./os/OsProvider";
+import { WeatherProvider } from "./os/weather/WeatherProvider";
+import { StartMenu } from "./start/StartMenu";
+import { Taskbar } from "./taskbar/Taskbar";
+import { WeatherFlyout } from "./weather/WeatherFlyout";
+import { WindowLayer } from "./window/WindowLayer";
 
 export const Desktop = () => {
   return (
-    <div className="relative h-270 w-[1920px] overflow-hidden bg-linear-to-br from-sky-700 via-indigo-800 to-slate-900 text-white select-none">
-      <div className="absolute inset-0 bg-linear-to-b from-[#03045e]/30 to-[#03045e]/70" />
-
-      <div className="absolute top-6 left-6 flex flex-col gap-2">
-        {APPS.map((app) => (
-          <DesktopIcon
-            key={app.id}
-            label={app.label}
-            icon={app.icon}
-            onOpen={() => console.log("Open", app.id)}
-          />
-        ))}
-      </div>
-
-      <div className="absolute top-16 right-20">
-        <Clock big />
-      </div>
-      <Taskbar />
-    </div>
+    <WeatherProvider>
+      <Screen />
+    </WeatherProvider>
   );
 };
+
+function Screen() {
+  const desk = useDeskSize();
+  const { focusedFullscreen } = useOsState();
+  const { fitWindows } = useOsActions();
+
+  useEffect(() => fitWindows(desk), [fitWindows, desk]);
+
+  return (
+    <div
+      // Focus mode covers the desktop, so the Tab key must skip it.
+      inert={focusedFullscreen !== null}
+      {...{ [DESKTOP_ROOT_ATTRIBUTE]: "" }}
+      style={desk}
+      className="wallpaper relative overflow-clip font-sans text-text select-none"
+    >
+      <DesktopIcons />
+      <div className="absolute top-18 right-24">
+        <ClockWidget />
+      </div>
+      <CirrusTabsProvider>
+        <WindowLayer />
+      </CirrusTabsProvider>
+      <StartMenu />
+      <WeatherFlyout />
+      <Taskbar />
+      <BootScreen />
+    </div>
+  );
+}
+
+function DesktopIcons() {
+  const { openApp } = useOsActions();
+  const router = useRouter();
+
+  // Load the sites early, so they open without waiting.
+  useEffect(
+    () => SITE_APPS.forEach(({ route }) => router.prefetch(route)),
+    [router],
+  );
+
+  return (
+    <div className="absolute top-7 left-7 flex flex-col gap-3">
+      {APPS.map((app) => (
+        <DesktopIcon
+          key={app.id}
+          label={app.label}
+          icon={app.icon}
+          onOpen={(from) => openApp(app.id, { from })}
+        />
+      ))}
+    </div>
+  );
+}

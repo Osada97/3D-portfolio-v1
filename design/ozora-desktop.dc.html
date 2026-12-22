@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OZORA desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0077b6}a:hover{color:#023e8a}
+button{font-family:inherit;cursor:pointer}
+.g{background:rgba(20,24,40,0.55);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(202,240,248,0.14)}
+.h{transition:background .15s,transform .15s}
+.h:hover{background:rgba(202,240,248,0.12)!important}
+.h:active{transform:scale(.94)}
+.lh{transition:background .15s}.lh:hover{background:#f1f3f5!important}
+.card{transition:background .15s}.card:hover{background:#f8f9fa!important}
+.wx:hover{background:#e03131!important;color:#fff!important}
+@keyframes ozIn{from{opacity:0;transform:scale(.97) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ozOut{to{opacity:0;transform:scale(.97) translateY(12px)}}
+@keyframes ozUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes ozFade{from{opacity:0}to{opacity:1}}
+.anim .win{animation:ozIn .24s cubic-bezier(.2,.8,.2,1)}
+.anim .win.closing{animation:ozOut .16s ease-in forwards}
+.anim .pop{animation:ozUp .24s cubic-bezier(.2,.8,.2,1)}
+.anim .fade{animation:ozFade .3s ease-out}
+</style>
+</helmet>
+<div class="{{ rootClass }}" onMouseMove="{{ onMove }}" onMouseUp="{{ endDrag }}" onMouseLeave="{{ endDrag }}" style="width: 1920px; height: 1080px; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #f8f9fa; background: #03045e; user-select: none">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<linearGradient id="ozCir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48cae4"/><stop offset="1" stop-color="#0077b6"/></linearGradient>
+<linearGradient id="ozRead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#023e8a"/><stop offset="1" stop-color="#03045e"/></linearGradient>
+<linearGradient id="ozOs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0096c7"/><stop offset="1" stop-color="#023e8a"/></linearGradient>
+</defs></svg>
+
+<div data-picture-slot style="position: absolute; inset: 0; background: radial-gradient(1100px 700px at 78% 18%, rgba(0,180,216,0.45), transparent 62%), radial-gradient(1000px 700px at 12% 92%, rgba(0,119,182,0.55), transparent 60%), radial-gradient(600px 400px at 45% 55%, rgba(144,224,239,0.10), transparent 70%), #03045e; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 40px 100px 0; box-sizing: border-box; color: rgba(202,240,248,0.35); font-size: 12px">Drop wallpaper</div>
+
+<sc-if value="{{ showWidget }}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="position: absolute; top: 72px; right: 96px; text-align: right; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 120px; font-weight: 500; line-height: 1; letter-spacing: -4px; color: #f8f9fa">{{ timeBig }}</div>
+<div style="font-size: 22px; font-weight: 500; color: #caf0f8">{{ dateLong }}</div>
+<div style="font-size: 16px; color: #90e0ef">{{ nowTemp }} · Mostly cloudy</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; top: 28px; left: 28px; display: flex; flex-direction: column; gap: 12px">
+<button class="h" onDoubleClick="{{ openRead }}" aria-label="Open Oread" style="width: 96px; padding: 10px 4px; border: 0; border-radius: 14px; background: transparent; color: #f8f9fa; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<svg width="60" height="60" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="url(#ozRead)"/><rect x="1.5" y="1.5" width="253" height="253" rx="62.5" fill="none" stroke="#48cae4" stroke-opacity=".35" stroke-width="3"/><path d="M178 88A66 66 0 1 0 178 168" fill="none" stroke="#caf0f8" stroke-width="24" stroke-linecap="round"/><rect x="188" y="78" width="20" height="100" rx="10" fill="#48cae4"/></svg>
+<span style="font-size: 14px; font-weight: 500; text-shadow: 0 1px 4px rgba(3,4,94,0.9)">Oread</span>
+</button>
+<button class="h" onDoubleClick="{{ openBrowser }}" aria-label="Open Cirrus browser" style="width: 96px; padding: 10px 4px; border: 0; border-radius: 14px; background: transparent; color: #f8f9fa; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<svg width="60" height="60" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="url(#ozCir)"/><path d="M56 150C96 98 160 90 204 112" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/><path d="M76 186C110 156 150 150 182 160" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="16" stroke-linecap="round"/><circle cx="196" cy="70" r="14" fill="#caf0f8"/></svg>
+<span style="font-size: 14px; font-weight: 500; text-shadow: 0 1px 4px rgba(3,4,94,0.9)">Cirrus</span>
+</button>
+</div>
+
+<sc-if value="{{ browserOpen }}" hint-placeholder-val="{{ true }}">
+<div class="{{ browserClass }}" onMouseDown="{{ focusBrowser }}" style="{{ browserStyle }}">
+<div onMouseDown="{{ dragBrowser }}" onDoubleClick="{{ maxBrowser }}" style="height: 46px; background: #e9ecef; display: flex; align-items: flex-end; padding-left: 10px; gap: 4px; flex-shrink: 0">
+<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="2">
+<div style="{{ tab.style }}">
+<button onClick="{{ tab.pick }}" style="flex: 1; min-width: 0; border: 0; background: transparent; color: inherit; font-size: 13px; font-weight: 500; text-align: left; padding: 0 0 0 14px; height: 38px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ tab.title }}</button>
+<button class="lh" onClick="{{ tab.close }}" aria-label="Close tab" style="width: 24px; height: 24px; margin-right: 8px; border: 0; border-radius: 6px; background: transparent; color: inherit; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+</div>
+</sc-for>
+<button class="lh" onClick="{{ newTab }}" aria-label="New tab" style="width: 32px; height: 32px; margin: 0 0 5px 2px; border: 0; border-radius: 8px; background: transparent; color: #495057; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></button>
+<div style="flex: 1"></div>
+<button class="lh" aria-label="Minimise" onClick="{{ minBrowser }}" style="width: 46px; height: 46px; border: 0; background: transparent; color: #495057"><svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" aria-hidden="true"><path d="M0 5h10"/></svg></button>
+<button class="lh" aria-label="Maximise" onClick="{{ maxBrowser }}" style="width: 46px; height: 46px; border: 0; background: transparent; color: #495057"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" aria-hidden="true"><rect x="0.5" y="0.5" width="9" height="9" rx="2"/></svg></button>
+<button class="wx" aria-label="Close Cirrus" onClick="{{ closeBrowser }}" style="width: 46px; height: 46px; border: 0; background: transparent; color: #495057"><svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10"/></svg></button>
+</div>
+<div style="height: 52px; background: #ffffff; border-bottom: 1px solid #e9ecef; display: flex; align-items: center; gap: 10px; padding: 0 14px; flex-shrink: 0; color: #6c757d">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ced4da" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+<div style="flex: 1; height: 36px; margin-left: 4px; border-radius: 18px; background: #f1f3f5; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-size: 14px; color: #212529"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6c757d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{{ activeUrl }}</div>
+</div>
+<div style="flex: 1; position: relative; background: #f8f9fa; color: #212529">
+<sc-if value="{{ isNewTab }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 120px; gap: 32px">
+<div style="display: flex; align-items: center; gap: 16px">
+<svg width="64" height="64" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="url(#ozCir)"/><path d="M56 150C96 98 160 90 204 112" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/><path d="M76 186C110 156 150 150 182 160" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="16" stroke-linecap="round"/><circle cx="196" cy="70" r="14" fill="#caf0f8"/></svg>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -1px; color: #03045e">Cirrus</span>
+</div>
+<label style="width: 640px; height: 56px; border-radius: 28px; background: #ffffff; border: 1px solid #dee2e6; box-shadow: 0 8px 24px rgba(3,4,94,0.08); display: flex; align-items: center; gap: 12px; padding: 0 22px; box-sizing: border-box; color: #6c757d; font-size: 16px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input placeholder="Search the web" style="flex: 1; border: 0; outline: 0; background: transparent; color: #212529; font: inherit">
+</label>
+<div style="display: flex; gap: 16px">
+<button class="card" onClick="{{ openRead }}" style="width: 120px; height: 112px; border: 1px solid #e9ecef; border-radius: 16px; background: #ffffff; color: #212529; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 500"><svg width="40" height="40" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="url(#ozRead)"/><path d="M178 88A66 66 0 1 0 178 168" fill="none" stroke="#caf0f8" stroke-width="24" stroke-linecap="round"/><rect x="188" y="78" width="20" height="100" rx="10" fill="#48cae4"/></svg>Oread</button>
+<button class="card" onClick="{{ openGithubTab }}" style="width: 120px; height: 112px; border: 1px solid #e9ecef; border-radius: 16px; background: #ffffff; color: #212529; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 500"><span style="width: 40px; height: 40px; border-radius: 12px; background: #212529"></span>GitHub</button>
+<button class="card" onClick="{{ openLinkedinTab }}" style="width: 120px; height: 112px; border: 1px solid #e9ecef; border-radius: 16px; background: #ffffff; color: #212529; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 500"><span style="width: 40px; height: 40px; border-radius: 12px; background: #0077b6"></span>LinkedIn</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isExternal }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">
+<div style="width: 520px; padding: 40px; border-radius: 20px; background: #ffffff; border: 1px solid #e9ecef; box-shadow: 0 8px 24px rgba(3,4,94,0.08); display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<div style="font-size: 13px; font-weight: 600; color: #0077b6; letter-spacing: 0.4px">OPENS OUTSIDE OZORA</div>
+<div style="font-size: 26px; font-weight: 600; line-height: 1.25">{{ activeHost }} can't be shown inside another website.</div>
+<div style="font-size: 15px; line-height: 1.6; color: #495057">Big sites block being embedded, for security. Cirrus opens them in a real browser tab instead.</div>
+<a href="{{ activeHref }}" style="margin-top: 6px; height: 44px; padding: 0 20px; border-radius: 22px; background: #0077b6; color: #ffffff; display: flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none">Open {{ activeHost }} in a new tab</a>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ readOpen }}" hint-placeholder-val="{{ true }}">
+<div class="{{ readClass }}" onMouseDown="{{ focusRead }}" style="{{ readStyle }}">
+<div onMouseDown="{{ dragRead }}" onDoubleClick="{{ maxRead }}" style="height: 60px; background: #ffffff; border-bottom: 1px solid #e9ecef; display: flex; align-items: center; padding-left: 24px; gap: 14px; flex-shrink: 0; color: #212529">
+<svg width="30" height="30" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="url(#ozRead)"/><path d="M178 88A66 66 0 1 0 178 168" fill="none" stroke="#caf0f8" stroke-width="24" stroke-linecap="round"/><rect x="188" y="78" width="20" height="100" rx="10" fill="#48cae4"/></svg>
+<span style="font-family: Newsreader, Georgia, serif; font-size: 28px; font-weight: 700; letter-spacing: -0.5px">Oread</span>
+<label style="width: 260px; height: 38px; margin-left: 16px; border-radius: 19px; background: #f1f3f5; display: flex; align-items: center; gap: 8px; padding: 0 14px; box-sizing: border-box; color: #6c757d; font-size: 14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search Oread" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #212529; font: inherit"></label>
+<div style="flex: 1"></div>
+<button class="lh" style="height: 38px; padding: 0 14px; border: 0; border-radius: 19px; background: transparent; color: #495057; display: flex; align-items: center; gap: 8px; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>Write</button>
+<span style="width: 34px; height: 34px; border-radius: 17px; background: #0096c7; color: #ffffff; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">O</span>
+<div style="width: 1px; height: 28px; background: #e9ecef; margin-left: 6px"></div>
+<button class="lh" aria-label="Minimise" onClick="{{ minRead }}" style="width: 46px; height: 60px; border: 0; background: transparent; color: #495057"><svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" aria-hidden="true"><path d="M0 5h10"/></svg></button>
+<button class="lh" aria-label="Maximise" onClick="{{ maxRead }}" style="width: 46px; height: 60px; border: 0; background: transparent; color: #495057"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" aria-hidden="true"><rect x="0.5" y="0.5" width="9" height="9" rx="2"/></svg></button>
+<button class="wx" aria-label="Close Oread" onClick="{{ closeRead }}" style="width: 46px; height: 60px; border: 0; background: transparent; color: #495057"><svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10"/></svg></button>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; background: #ffffff; color: #212529">
+<sc-if value="{{ isFeed }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 56px; padding: 36px 56px; justify-content: center">
+<div style="width: 640px; display: flex; flex-direction: column">
+<div style="display: flex; gap: 24px; border-bottom: 1px solid #e9ecef; font-size: 14px; margin-bottom: 8px"><span style="padding-bottom: 12px; border-bottom: 2px solid #212529; font-weight: 600">For you</span><span style="padding-bottom: 12px; color: #6c757d">Following</span><span style="padding-bottom: 12px; color: #6c757d">3D</span><span style="padding-bottom: 12px; color: #6c757d">Design</span></div>
+<sc-for list="{{ posts }}" as="post" hint-placeholder-count="3">
+<button class="card" onClick="{{ post.open }}" style="border: 0; border-bottom: 1px solid #f1f3f5; background: transparent; color: #212529; text-align: left; padding: 24px 12px; margin: 0 -12px; border-radius: 12px; display: flex; gap: 24px; align-items: center">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #495057"><span style="width: 22px; height: 22px; border-radius: 11px; background: #0096c7"></span>Oshada</div>
+<div style="font-family: Newsreader, Georgia, serif; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.3px">{{ post.title }}</div>
+<div style="font-size: 15px; line-height: 1.5; color: #6c757d">{{ post.sub }}</div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #6c757d; margin-top: 4px"><span style="padding: 3px 10px; border-radius: 12px; background: #e9ecef; color: #495057">{{ post.tag }}</span>{{ post.read }} · Draft</div>
+</div>
+<div style="width: 140px; height: 96px; border-radius: 10px; background: {{ post.thumb }}; flex-shrink: 0"></div>
+</button>
+</sc-for>
+</div>
+<div style="width: 280px; display: flex; flex-direction: column; gap: 28px; padding-top: 8px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 15px; font-weight: 600">Topics</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #212529"><span style="padding: 8px 14px; border-radius: 16px; background: #f1f3f5">React Three Fiber</span><span style="padding: 8px 14px; border-radius: 16px; background: #f1f3f5">Three.js</span><span style="padding: 8px 14px; border-radius: 16px; background: #f1f3f5">Blender</span><span style="padding: 8px 14px; border-radius: 16px; background: #f1f3f5">Next.js</span><span style="padding: 8px 14px; border-radius: 16px; background: #f1f3f5">Design</span></div>
+</div>
+<div style="padding: 20px; border-radius: 16px; background: #f8f9fa; border: 1px solid #e9ecef; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 20px; background: #0096c7"></span><div><div style="font-size: 15px; font-weight: 600">Oshada</div><div style="font-size: 13px; color: #6c757d">Senior software engineer</div></div></div>
+<div style="font-size: 14px; line-height: 1.55; color: #495057">Notes from building a 3D world on the web, one object at a time.</div>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isArticle }}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 700px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 20px">
+<button class="lh" onClick="{{ backToFeed }}" style="align-self: flex-start; height: 34px; padding: 0 12px 0 8px; margin-left: -8px; border: 0; border-radius: 17px; background: transparent; color: #495057; display: flex; align-items: center; gap: 6px; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All stories</button>
+<h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 44px; font-weight: 700; line-height: 1.15; letter-spacing: -0.8px">{{ article.title }}</h1>
+<div style="font-size: 20px; line-height: 1.5; color: #6c757d">{{ article.sub }}</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #e9ecef; border-bottom: 1px solid #e9ecef; font-size: 14px"><span style="width: 40px; height: 40px; border-radius: 20px; background: #0096c7"></span><div><div style="font-weight: 600">Oshada</div><div style="color: #6c757d">{{ article.read }} · Draft</div></div></div>
+<div style="height: 280px; border-radius: 14px; background: {{ article.thumb }}"></div>
+<sc-for list="{{ article.body }}" as="para" hint-placeholder-count="3">
+<p style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 21px; line-height: 1.75; color: #212529">{{ para }}</p>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ startOpen }}" hint-placeholder-val="{{ false }}">
+<div class="g pop" style="position: absolute; left: 640px; bottom: 92px; width: 640px; z-index: 900; border-radius: 24px; box-shadow: 0 30px 80px rgba(3,4,94,0.5); padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; color: #f8f9fa">
+<div><div style="font-size: 14px; color: #90e0ef">{{ greeting }}</div><div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 600">Oshada</div></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<button class="h" onClick="{{ openRead }}" style="height: 104px; border: 0; border-radius: 16px; background: rgba(202,240,248,0.06); color: #f8f9fa; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 500"><svg width="44" height="44" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="url(#ozRead)"/><path d="M178 88A66 66 0 1 0 178 168" fill="none" stroke="#caf0f8" stroke-width="24" stroke-linecap="round"/><rect x="188" y="78" width="20" height="100" rx="10" fill="#48cae4"/></svg>Oread</button>
+<button class="h" onClick="{{ openBrowser }}" style="height: 104px; border: 0; border-radius: 16px; background: rgba(202,240,248,0.06); color: #f8f9fa; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 500"><svg width="44" height="44" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="url(#ozCir)"/><path d="M56 150C96 98 160 90 204 112" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/><path d="M76 186C110 156 150 150 182 160" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="16" stroke-linecap="round"/><circle cx="196" cy="70" r="14" fill="#caf0f8"/></svg>Cirrus</button>
+<button class="h" onClick="{{ toggleWeather }}" style="height: 104px; border: 0; border-radius: 16px; background: rgba(202,240,248,0.06); color: #f8f9fa; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 500"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#90e0ef" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/></svg>Weather</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 14px; font-weight: 600; margin-bottom: 6px">Latest on Oread</div>
+<sc-for list="{{ posts }}" as="post" hint-placeholder-count="3">
+<button class="h" onClick="{{ post.open }}" style="border: 0; border-radius: 12px; background: transparent; color: #f8f9fa; text-align: left; padding: 10px 12px; display: flex; align-items: center; gap: 12px"><span style="width: 36px; height: 36px; border-radius: 8px; background: {{ post.thumb }}; flex-shrink: 0"></span><span style="flex: 1; font-size: 14px; font-weight: 500">{{ post.title }}</span><span style="font-size: 12px; color: #90e0ef">{{ post.read }}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid rgba(202,240,248,0.12); font-size: 12px; color: #90e0ef"><span>OZORA 1.0</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#caf0f8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M6.3 7.3a8 8 0 1 0 11.4 0"/></svg></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ weatherOpen }}" hint-placeholder-val="{{ false }}">
+<div class="g pop" style="position: absolute; left: 20px; bottom: 92px; width: 420px; z-index: 900; border-radius: 24px; box-shadow: 0 30px 80px rgba(3,4,94,0.5); padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; color: #f8f9fa">
+<div style="font-size: 13px; color: #90e0ef">[Your city] · sample data</div>
+<div style="display: flex; align-items: center; gap: 18px">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#caf0f8" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/></svg>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 64px; font-weight: 500; line-height: 1; letter-spacing: -2px">{{ nowTemp }}</span>
+<div style="font-size: 16px; line-height: 1.4">Mostly cloudy<div style="color: #90e0ef; font-size: 13px">Feels like {{ feelsTemp }}</div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 14px 8px; border-radius: 16px; background: rgba(202,240,248,0.06)">
+<sc-for list="{{ hourly }}" as="h" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px"><span style="color: #90e0ef">{{ h.time }}</span><span style="width: 8px; height: {{ h.bar }}; border-radius: 4px; background: #48cae4"></span><span style="font-weight: 600; font-size: 14px">{{ h.temp }}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ daily }}" as="d" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; height: 34px; font-size: 14px"><span style="width: 72px; font-weight: 500">{{ d.day }}</span><span style="flex: 1; color: #90e0ef">{{ d.sky }}</span><span style="width: 52px; text-align: right; font-weight: 600">{{ d.hi }}</span><span style="width: 52px; text-align: right; color: #90e0ef">{{ d.lo }}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 16px; height: 64px; z-index: 1000; display: flex; align-items: center; justify-content: space-between; pointer-events: none">
+<sc-if value="{{ showWeather }}" hint-placeholder-val="{{ true }}">
+<button class="g h" onClick="{{ toggleWeather }}" aria-label="Weather" style="pointer-events: auto; height: 56px; padding: 0 18px 0 14px; border-radius: 18px; color: #f8f9fa; display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 1.3; text-align: left">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#90e0ef" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/></svg>
+<span><span style="display: block; font-weight: 600">{{ nowTemp }}</span><span style="display: block; color: #90e0ef">Mostly cloudy</span></span>
+</button>
+</sc-if>
+<div class="g" style="pointer-events: auto; position: absolute; left: 50%; transform: translateX(-50%); height: 64px; padding: 0 10px; border-radius: 22px; display: flex; align-items: center; gap: 6px; box-shadow: 0 16px 40px rgba(3,4,94,0.45)">
+<button class="h" onClick="{{ toggleStart }}" aria-label="Start" style="width: 48px; height: 48px; border: 0; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="url(#ozOs)"/><path fill="#caf0f8" d="M44 158A84 84 0 0 1 212 158H180A52 52 0 0 0 76 158Z"/><rect x="40" y="174" width="176" height="24" rx="12" fill="#48cae4"/></svg></button>
+<label style="width: 220px; height: 40px; margin: 0 4px; border-radius: 14px; background: rgba(202,240,248,0.08); display: flex; align-items: center; gap: 8px; padding: 0 14px; box-sizing: border-box; color: #caf0f8; font-size: 14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search" style="width: 150px; border: 0; outline: 0; background: transparent; color: #f8f9fa; font: inherit"></label>
+<div style="width: 1px; height: 28px; background: rgba(202,240,248,0.14); margin: 0 4px"></div>
+<button class="h" onClick="{{ tapRead }}" aria-label="Oread" style="width: 48px; height: 48px; border: 0; border-radius: 14px; background: {{ readTbBg }}; position: relative; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="url(#ozRead)"/><path d="M178 88A66 66 0 1 0 178 168" fill="none" stroke="#caf0f8" stroke-width="24" stroke-linecap="round"/><rect x="188" y="78" width="20" height="100" rx="10" fill="#48cae4"/></svg><span style="{{ readDash }}"></span></button>
+<button class="h" onClick="{{ tapBrowser }}" aria-label="Cirrus" style="width: 48px; height: 48px; border: 0; border-radius: 14px; background: {{ browserTbBg }}; position: relative; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="url(#ozCir)"/><path d="M56 150C96 98 160 90 204 112" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/><path d="M76 186C110 156 150 150 182 160" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="16" stroke-linecap="round"/><circle cx="196" cy="70" r="14" fill="#caf0f8"/></svg><span style="{{ browserDash }}"></span></button>
+</div>
+<div class="g" style="pointer-events: auto; height: 56px; padding: 0 18px; border-radius: 18px; display: flex; align-items: center; gap: 16px; color: #caf0f8">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="0.8"/></svg>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 0 1 0 6"/></svg>
+<svg width="22" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="2" width="22" height="12" rx="3"/><rect x="4" y="5" width="14" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M26 6v4"/></svg>
+<div style="text-align: right; font-size: 13px; line-height: 1.3; color: #f8f9fa"><div style="font-weight: 600">{{ time }}</div><div style="color: #90e0ef">{{ date }}</div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","options":["#0077b6","#0096c7","#00b4d8","#023e8a"],"default":"#0077b6","section":"Look"},"radius":{"editor":"range","min":0,"max":28,"step":2,"unit":"px","default":18,"section":"Look"},"showWidget":{"editor":"boolean","default":true,"section":"Desktop"},"showWeather":{"editor":"boolean","default":true,"section":"Taskbar"},"unit":{"editor":"enum","options":["C","F"],"default":"C","section":"Taskbar"},"animations":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      open: { browser: false, read: true }, min: { browser: false, read: false }, max: { browser: false, read: false },
+      closing: { browser: false, read: false }, pos: { browser: { x: 180, y: 90 }, read: { x: 300, y: 60 } },
+      top: 'read', drag: null, startOpen: false, weatherOpen: false, now: new Date(), nextId: 3, activeTab: 1, article: -1,
+      tabs: [{ id: 1, title: 'New tab', kind: 'new', url: 'cirrus://newtab' }, { id: 2, title: 'GitHub', kind: 'ext', url: 'github.com', href: 'https://github.com' }]
+    };
+  }
+  componentDidMount() { this.timer = setInterval(() => this.setState({ now: new Date() }), 10000); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  patch(key, app, val) { this.setState({ [key]: { ...this.state[key], [app]: val } }); }
+  renderVals() {
+    const s = this.state, p = this.props;
+    const anim = p.animations ?? true, accent = p.accent ?? '#0077b6', r = p.radius ?? 18;
+    const toT = (c) => (p.unit ?? 'C') === 'F' ? Math.round(c * 9 / 5 + 32) + '°' : c + '°';
+    const size = { browser: [1240, 800], read: [1320, 900] };
+    const winStyle = (app) => {
+      const pos = s.pos[app], mx = s.max[app], z = s.top === app ? 20 : 10;
+      const tr = anim && !s.drag ? 'left .22s, top .22s, width .22s, height .22s, border-radius .22s' : 'none';
+      const box = mx ? 'left: 0; top: 0; width: 1920px; height: 984px; border-radius: 0' : 'left: ' + pos.x + 'px; top: ' + pos.y + 'px; width: ' + size[app][0] + 'px; height: ' + size[app][1] + 'px; border-radius: ' + r + 'px';
+      return 'position: absolute; z-index: ' + z + '; display: ' + (s.min[app] ? 'none' : 'flex') + '; flex-direction: column; overflow: hidden; background: #ffffff; border: 1px solid rgba(202,240,248,0.25); box-shadow: 0 30px 80px rgba(3,4,94,0.45), 0 0 0 1px rgba(3,4,94,0.06); transition: ' + tr + '; ' + box;
+    };
+    const close = (app) => {
+      if (!anim) { this.patch('open', app, false); return; }
+      this.patch('closing', app, true);
+      setTimeout(() => this.setState({ open: { ...this.state.open, [app]: false }, closing: { ...this.state.closing, [app]: false }, max: { ...this.state.max, [app]: false } }), 160);
+    };
+    const openApp = (app, extra) => this.setState({ open: { ...s.open, [app]: true }, min: { ...s.min, [app]: false }, top: app, startOpen: false, weatherOpen: false, ...(extra || {}) });
+    const tap = (app) => {
+      if (!s.open[app] || s.min[app]) return openApp(app);
+      if (s.top === app) return this.patch('min', app, true);
+      this.setState({ top: app });
+    };
+    const startDrag = (app) => (e) => { if (s.max[app]) return; this.setState({ top: app, drag: { app, sx: e.clientX, sy: e.clientY, ox: s.pos[app].x, oy: s.pos[app].y } }); };
+    const dash = (app) => {
+      if (!s.open[app]) return 'display: none';
+      const on = s.top === app && !s.min[app];
+      return 'position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%); width: ' + (on ? 18 : 6) + 'px; height: 3px; border-radius: 2px; transition: width .2s; background: ' + (on ? '#48cae4' : '#adb5bd');
+    };
+    const thumbs = ['linear-gradient(135deg, #0077b6, #03045e)', 'linear-gradient(135deg, #48cae4, #0096c7)', 'linear-gradient(135deg, #caf0f8, #90e0ef)'];
+    const postsData = [
+      { title: 'Designing OZORA, a tiny OS for my portfolio', sub: 'Why my 3D monitor boots into its own operating system, and what I learned building windows, tabs and a taskbar in React.', tag: 'Design', read: '6 min read',
+        body: ['My portfolio is a 3D room, and the first object in it is a monitor. A monitor needs something on its screen, so I gave it an operating system of its own: OZORA, Japanese for "big sky".', '[Continue your post here. Explain the idea, show the steps, and end with what you would do differently.]'] },
+      { title: 'Modelling a Dell monitor in Blender for the web', sub: 'Matching real photos, fixing the logo, and keeping a model small enough to load fast.', tag: 'Blender', read: '8 min read',
+        body: ['I modelled my own monitor from photos I took on my desk. The hardest part was not the screen: it was the stand, the base and the tiny logo on the bezel.', '[Continue your post here.]'] },
+      { title: 'Fitting a camera to a 3D screen with React Three Fiber', sub: 'A little trigonometry that makes the monitor fill any browser window.', tag: 'React Three Fiber', read: '5 min read',
+        body: ['A camera sees in a cone. Once you picture that, fitting a screen to the window is one line of maths: half the height divided by the tangent of half the field of view.', '[Continue your post here.]'] }
+    ];
+    const posts = postsData.map((x, i) => ({ ...x, thumb: thumbs[i], open: () => openApp('read', { article: i }) }));
+    const active = s.tabs.find((x) => x.id === s.activeTab) || s.tabs[0];
+    const tabs = s.tabs.map((x) => {
+      const on = active && x.id === active.id;
+      return { title: x.title,
+        style: 'width: 230px; height: 38px; display: flex; align-items: center; border-radius: 12px 12px 0 0; color: ' + (on ? '#212529' : '#6c757d') + '; background: ' + (on ? '#ffffff' : 'transparent'),
+        pick: () => this.setState({ activeTab: x.id }),
+        close: () => {
+          const rest = s.tabs.filter((y) => y.id !== x.id);
+          if (!rest.length) { close('browser'); this.setState({ tabs: [{ id: s.nextId, title: 'New tab', kind: 'new', url: 'cirrus://newtab' }], activeTab: s.nextId, nextId: s.nextId + 1 }); return; }
+          this.setState({ tabs: rest, activeTab: on ? rest[rest.length - 1].id : s.activeTab });
+        } };
+    });
+    const addTab = (tab) => this.setState({ tabs: s.tabs.concat([{ ...tab, id: s.nextId }]), activeTab: s.nextId, nextId: s.nextId + 1 });
+    const hour = s.now.getHours();
+    const hourlyC = [['Now', 24], ['+1h', 25], ['+2h', 26], ['+3h', 25], ['+4h', 24], ['+5h', 23]];
+    const dailyC = [['Today', 'Mostly cloudy', 27, 23], ['Tomorrow', 'Showers', 26, 23], ['Day 3', 'Sunny', 29, 24], ['Day 4', 'Partly cloudy', 28, 24], ['Day 5', 'Thunderstorms', 26, 22]];
+    const art = s.article >= 0 ? posts[s.article] : posts[0];
+    return {
+      accent, tabs, posts, article: art,
+      rootClass: anim ? 'anim' : '',
+      activeUrl: active ? active.url : '', activeHost: active ? active.url : '', activeHref: active && active.href ? active.href : 'https://github.com',
+      isNewTab: !!active && active.kind === 'new', isExternal: !!active && active.kind === 'ext',
+      isFeed: s.article < 0, isArticle: s.article >= 0,
+      backToFeed: () => this.setState({ article: -1 }),
+      browserOpen: s.open.browser, readOpen: s.open.read, startOpen: s.startOpen, weatherOpen: s.weatherOpen,
+      browserClass: 'win' + (s.closing.browser ? ' closing' : ''), readClass: 'win' + (s.closing.read ? ' closing' : ''),
+      browserStyle: winStyle('browser'), readStyle: winStyle('read'),
+      browserDash: dash('browser'), readDash: dash('read'),
+      browserTbBg: s.open.browser && s.top === 'browser' && !s.min.browser ? 'rgba(202,240,248,0.12)' : 'transparent',
+      readTbBg: s.open.read && s.top === 'read' && !s.min.read ? 'rgba(202,240,248,0.12)' : 'transparent',
+      showWeather: p.showWeather ?? true, showWidget: p.showWidget ?? true,
+      openBrowser: () => openApp('browser'), openRead: () => openApp('read', { article: -1 }),
+      tapBrowser: () => tap('browser'), tapRead: () => tap('read'),
+      closeBrowser: () => close('browser'), closeRead: () => close('read'),
+      minBrowser: () => this.patch('min', 'browser', true), minRead: () => this.patch('min', 'read', true),
+      maxBrowser: () => this.patch('max', 'browser', !s.max.browser), maxRead: () => this.patch('max', 'read', !s.max.read),
+      focusBrowser: () => { if (s.top !== 'browser') this.setState({ top: 'browser' }); },
+      focusRead: () => { if (s.top !== 'read') this.setState({ top: 'read' }); },
+      dragBrowser: startDrag('browser'), dragRead: startDrag('read'),
+      onMove: (e) => {
+        const d = s.drag; if (!d) return;
+        const k = 1920 / e.currentTarget.getBoundingClientRect().width;
+        const x = Math.round(d.ox + (e.clientX - d.sx) * k), y = Math.max(0, Math.round(d.oy + (e.clientY - d.sy) * k));
+        this.setState({ pos: { ...s.pos, [d.app]: { x, y } } });
+      },
+      endDrag: () => { if (s.drag) this.setState({ drag: null }); },
+      toggleStart: () => this.setState({ startOpen: !s.startOpen, weatherOpen: false }),
+      toggleWeather: () => this.setState({ weatherOpen: !s.weatherOpen, startOpen: false }),
+      newTab: () => addTab({ title: 'New tab', kind: 'new', url: 'cirrus://newtab' }),
+      openGithubTab: () => addTab({ title: 'GitHub', kind: 'ext', url: 'github.com', href: 'https://github.com' }),
+      openLinkedinTab: () => addTab({ title: 'LinkedIn', kind: 'ext', url: 'linkedin.com', href: 'https://linkedin.com' }),
+      greeting: hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening',
+      nowTemp: toT(24), feelsTemp: toT(27),
+      hourly: hourlyC.map(([time, c]) => ({ time, temp: toT(c), bar: (c - 18) * 4 + 'px' })),
+      daily: dailyC.map(([day, sky, hi, lo]) => ({ day, sky, hi: toT(hi), lo: toT(lo) })),
+      time: s.now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }),
+      timeBig: s.now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M/i, ''),
+      dateLong: s.now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }),
+      date: s.now.toLocaleDateString()
+    };
+  }
+}
+</script>
+</body>
+</html>
