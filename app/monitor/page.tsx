@@ -6,7 +6,7 @@ export default async function MonitorPage({
 }: PageProps<"/monitor">) {
   return (
     <div className="fixed inset-0">
-      <Suspense fallback={<div className="h-full w-full bg-[#050505]" />}>
+      <Suspense fallback={<div className="h-full w-full bg-backdrop" />}>
         <MonitorScene searchParams={searchParams} />
       </Suspense>
     </div>

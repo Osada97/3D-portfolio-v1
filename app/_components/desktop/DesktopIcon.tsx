@@ -1,15 +1,17 @@
-import Image from "next/image";
+import { AppIcon } from "./ui/AppIcon";
 
 type Props = { label: string; icon: string; onOpen: () => void };
 
+/** One click selects the icon (it takes focus), a double click opens the app. */
 export function DesktopIcon({ label, icon, onOpen }: Props) {
   return (
     <button
+      aria-label={`Open ${label}`}
       onDoubleClick={onOpen}
-      className="flex w-28 flex-col items-center gap-2 rounded-2xl p-3 text-white outline-none hover:bg-white/10 focus:bg-white/15"
+      className="pressable flex w-24 flex-col items-center gap-2 rounded-button px-1 py-2.5 focus:bg-sky-100/15"
     >
-      <Image src={icon} alt="" width={64} height={64} draggable={false} />
-      <span className="text-sm font-medium drop-shadow">{label}</span>
+      <AppIcon src={icon} size={60} />
+      <span className="text-ui font-medium text-shadow-icon">{label}</span>
     </button>
   );
 }

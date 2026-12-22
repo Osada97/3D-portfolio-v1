@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * The OZORA theme. Every colour, text size, radius, shadow and animation used
+ * by the desktop is defined here, so components never need a raw value.
+ */
+@theme {
+  /* Switch off Tailwind's defaults so only OZORA's tokens can be used. */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-*: initial;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* The desktop is a fixed 1920x1080 canvas, so spacing is in px, not rem. */
+  --spacing: 4px;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Sky palette */
+  --color-sky-900: #03045e;
+  --color-sky-800: #023e8a;
+  --color-sky-700: #0077b6;
+  --color-sky-600: #0096c7;
+  --color-sky-500: #00b4d8;
+  --color-sky-400: #48cae4;
+  --color-sky-300: #90e0ef;
+  --color-sky-200: #ade8f4;
+  --color-sky-100: #caf0f8;
+
+  /* Grey palette */
+  --color-ink-900: #212529;
+  --color-ink-800: #343a40;
+  --color-ink-700: #495057;
+  --color-ink-600: #6c757d;
+  --color-ink-500: #adb5bd;
+  --color-ink-400: #ced4da;
+  --color-ink-300: #dee2e6;
+  --color-ink-200: #e9ecef;
+  --color-ink-100: #f8f9fa;
+
+  /* What the colours mean */
+  --color-backdrop: #050505;
+  --color-desktop: var(--color-sky-900);
+  --color-accent: var(--color-sky-700);
+  --color-glass: rgb(20 24 40 / 0.55);
+  --color-glass-border: rgb(202 240 248 / 0.14);
+  --color-window: #ffffff;
+  --color-window-border: rgb(202 240 248 / 0.25);
+  --color-subtle: color-mix(in srgb, var(--color-ink-100), var(--color-ink-200));
+  --color-text: var(--color-ink-100);
+  --color-text-muted: var(--color-sky-300);
+  --color-danger: #e03131;
+
+  /* Fonts: next/font defines the inner variables in app/layout.tsx */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+
+  /* Text sizes: interface */
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-label: 13px;
+  --text-label--line-height: 1.3;
+  --text-ui: 14px;
+  --text-ui--line-height: 1.4;
+  --text-lead: 15px;
+  --text-lead--line-height: 1.5;
+  --text-copy: 16px;
+  --text-copy--line-height: 1.4;
+  --text-date: 22px;
+  --text-date--line-height: 1.3;
+
+  /* Text sizes: headings and big numbers */
+  --text-notice: 26px;
+  --text-notice--line-height: 1.25;
+  --text-name: 30px;
+  --text-name--line-height: 1.3;
+  --text-brand: 52px;
+  --text-brand--line-height: 1.2;
+  --text-brand--letter-spacing: -1px;
+  --text-temperature: 64px;
+  --text-temperature--line-height: 1;
+  --text-temperature--letter-spacing: -2px;
+  --text-clock: 120px;
+  --text-clock--line-height: 1;
+  --text-clock--letter-spacing: -4px;
+
+  /* Text sizes: Oread */
+  --text-standfirst: 20px;
+  --text-standfirst--line-height: 1.5;
+  --text-article: 21px;
+  --text-article--line-height: 1.75;
+  --text-headline: 24px;
+  --text-headline--line-height: 1.25;
+  --text-headline--letter-spacing: -0.3px;
+  --text-wordmark: 28px;
+  --text-wordmark--line-height: 1.2;
+  --text-wordmark--letter-spacing: -0.5px;
+  --text-title: 44px;
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.8px;
+
+  /* Corners */
+  --radius-popover: 24px;
+  --radius-window: 18px;
+  --radius-pill: 16px;
+  --radius-button: 12px;
+  --radius-small: 8px;
+
+  /* Shadows */
+  --shadow-window:
+    0 30px 80px rgb(3 4 94 / 0.45), 0 0 0 1px rgb(3 4 94 / 0.06);
+  --shadow-popover: 0 30px 80px rgb(3 4 94 / 0.5);
+  --shadow-dock: 0 16px 40px rgb(3 4 94 / 0.45);
+  --shadow-card: 0 8px 24px rgb(3 4 94 / 0.08);
+  --text-shadow-icon: 0 1px 4px rgb(3 4 94 / 0.9);
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-window-in: ozIn 0.24s var(--ease-soft);
+  --animate-window-out: ozOut 0.16s ease-in forwards;
+  --animate-pop: ozUp 0.24s var(--ease-soft);
+  --animate-fade: ozFade 0.3s ease-out;
+
+  @keyframes ozIn {
+    from {
+      opacity: 0;
+      transform: scale(0.97) translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ozOut {
+    to {
+      opacity: 0;
+      transform: scale(0.97) translateY(12px);
+    }
+  }
+  @keyframes ozUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ozFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    background-color: var(--color-backdrop);
+    color: var(--color-text);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Frosted dark panel: taskbar pills, Start menu, weather flyout. */
+@utility glass {
+  background-color: var(--color-glass);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+
+/* Hover and press feedback for buttons that sit on glass or the wallpaper. */
+@utility pressable {
+  transition:
+    background-color 0.15s,
+    scale 0.15s;
+
+  &:hover {
+    background-color: --alpha(var(--color-sky-100) / 12%);
+  }
+
+  &:active {
+    scale: 0.94;
+  }
+}
+
+/* The desktop background: three soft glows on navy. */
+@utility wallpaper {
+  background:
+    radial-gradient(
+      1100px 700px at 78% 18%,
+      --alpha(var(--color-sky-500) / 45%),
+      transparent 62%
+    ),
+    radial-gradient(
+      1000px 700px at 12% 92%,
+      --alpha(var(--color-sky-700) / 55%),
+      transparent 60%
+    ),
+    radial-gradient(
+      600px 400px at 45% 55%,
+      --alpha(var(--color-sky-300) / 10%),
+      transparent 70%
+    ),
+    var(--color-desktop);
 }
