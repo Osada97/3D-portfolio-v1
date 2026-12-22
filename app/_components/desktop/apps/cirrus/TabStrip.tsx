@@ -63,13 +63,13 @@ function TabButton({ tab, active, onSelect, onClose }: TabButtonProps) {
         if (event.button === 1) onClose();
       }}
       className={`flex h-9.5 w-57.5 min-w-12 items-center rounded-t-button ${
-        active ? "bg-window text-ink-900" : "text-ink-600"
+        active ? "bg-window text-ink-900" : "text-ink-700"
       }`}
     >
       <button
         onClick={onSelect}
         aria-current={active ? "page" : undefined}
-        className="h-full min-w-0 flex-1 truncate pl-3.5 text-left text-label font-medium"
+        className="h-full min-w-0 flex-1 truncate rounded-t-button pl-3.5 text-left -outline-offset-2 text-label font-medium"
       >
         {title}
       </button>

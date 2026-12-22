@@ -9,9 +9,9 @@ const LOOKS_LIKE_HOST =
   /^([^\s/?#@:]+\.[a-z]{2,}|localhost)(:\d+)?([/?#]\S*)?$/i;
 
 function parseUrl(text: string): URL | null {
-  if (HAS_PROTOCOL.test(text)) return URL.parse(text);
-  if (LOOKS_LIKE_HOST.test(text)) return URL.parse(`https://${text}`);
-  return null;
+  if (!HAS_PROTOCOL.test(text) && !LOOKS_LIKE_HOST.test(text)) return null;
+  const address = HAS_PROTOCOL.test(text) ? text : `https://${text}`;
+  return URL.canParse(address) ? new URL(address) : null;
 }
 
 export function getHost(url: string) {

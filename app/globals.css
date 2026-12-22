@@ -179,6 +179,20 @@
   button:not(:disabled) {
     cursor: pointer;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }
 
 /* Frosted dark panel: taskbar pills, Start menu, weather flyout. */
@@ -200,6 +214,17 @@
 
   &:active {
     scale: 0.94;
+  }
+}
+
+/* A box around an input. It shows the focus ring instead of the input. */
+@utility field {
+  & input {
+    outline: none;
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
   }
 }
 

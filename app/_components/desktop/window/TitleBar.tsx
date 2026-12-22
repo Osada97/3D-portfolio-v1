@@ -39,7 +39,7 @@ function WindowControls() {
   const { app, maximised } = useWindow();
   const { minimiseApp, toggleMaximise, closeApp } = useOsActions();
   const button =
-    "flex w-11.5 items-center justify-center text-ink-700 transition-colors";
+    "flex w-11.5 items-center justify-center text-ink-700 -outline-offset-2 transition-colors";
 
   return (
     <div className="flex shrink-0 self-stretch">

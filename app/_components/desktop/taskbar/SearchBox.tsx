@@ -14,7 +14,7 @@ export function SearchBox() {
   return (
     <label
       {...popoverTrigger("start")}
-      className="mx-1 flex h-10 w-55 items-center gap-2 rounded-button bg-sky-100/8 px-3.5 text-ui text-sky-100"
+      className="field mx-1 flex h-10 w-55 items-center gap-2 rounded-button bg-sky-100/8 px-3.5 text-ui text-sky-100"
     >
       <SearchIcon size={15} />
       <input
@@ -27,7 +27,7 @@ export function SearchBox() {
         placeholder="Search"
         aria-label="Search apps and posts"
         autoComplete="off"
-        className="min-w-0 flex-1 bg-transparent text-text outline-none placeholder:text-sky-100/70"
+        className="min-w-0 flex-1 bg-transparent text-text placeholder:text-sky-100/70"
       />
     </label>
   );

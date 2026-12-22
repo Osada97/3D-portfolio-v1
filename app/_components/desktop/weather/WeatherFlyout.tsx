@@ -64,7 +64,7 @@ function UnitToggle() {
       {units.map(({ id, name }) => (
         <button
           key={id}
-          aria-label={name}
+          aria-label={`°${id} ${name}`}
           aria-pressed={unit === id}
           onClick={() => setUnit(id)}
           className={`rounded-button px-2.5 py-1 transition-colors ${

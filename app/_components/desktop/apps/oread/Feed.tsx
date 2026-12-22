@@ -116,7 +116,7 @@ function AuthorCard() {
         <Avatar className="size-10 text-copy" />
         <div>
           <h2 className="text-lead font-semibold">{PROFILE.name}</h2>
-          <p className="text-label text-ink-600">{PROFILE.role}</p>
+          <p className="text-label text-ink-700">{PROFILE.role}</p>
         </div>
       </div>
       <p className="text-ui text-ink-700">{PROFILE.bio}</p>

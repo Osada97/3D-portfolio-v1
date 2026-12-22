@@ -79,7 +79,7 @@ function AddressBar({ address, onVisit }: AddressBarProps) {
         event.preventDefault();
         onVisit(text);
       }}
-      className="ml-1 flex h-9 flex-1 items-center gap-2 rounded-full bg-subtle px-4 text-ui"
+      className="field ml-1 flex h-9 flex-1 items-center gap-2 rounded-full bg-subtle px-4 text-ui"
     >
       <LockIcon size={14} />
       <input
@@ -89,7 +89,7 @@ function AddressBar({ address, onVisit }: AddressBarProps) {
         aria-label="Address bar"
         autoComplete="off"
         spellCheck={false}
-        className="min-w-0 flex-1 bg-transparent text-ink-900 outline-none"
+        className="min-w-0 flex-1 bg-transparent text-ink-900"
       />
     </form>
   );

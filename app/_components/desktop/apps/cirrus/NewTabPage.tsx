@@ -60,7 +60,7 @@ function SearchForm({ onVisit }: Props) {
         event.preventDefault();
         onVisit(text);
       }}
-      className="flex h-14 w-160 items-center gap-3 rounded-full border border-ink-300 bg-window px-5.5 text-copy text-ink-600 shadow-card"
+      className="field flex h-14 w-160 items-center gap-3 rounded-full border border-ink-300 bg-window px-5.5 text-copy text-ink-600 shadow-card"
     >
       <SearchIcon />
       <input
@@ -69,7 +69,7 @@ function SearchForm({ onVisit }: Props) {
         placeholder="Search the web"
         aria-label="Search the web"
         autoComplete="off"
-        className="min-w-0 flex-1 bg-transparent text-ink-900 outline-none placeholder:text-ink-600"
+        className="min-w-0 flex-1 bg-transparent text-ink-900 placeholder:text-ink-600"
       />
     </form>
   );

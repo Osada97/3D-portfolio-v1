@@ -49,7 +49,7 @@ export function BootScreen() {
     <button
       aria-label="OZORA is starting. Skip"
       onClick={() => setPhase("fading")}
-      className={`absolute inset-0 z-30 flex flex-col items-center justify-center gap-8 bg-desktop transition-opacity duration-400 ${
+      className={`absolute inset-0 z-30 flex flex-col items-center justify-center gap-8 bg-desktop -outline-offset-2 transition-opacity duration-400 ${
         phase === "fading" ? "pointer-events-none opacity-0" : ""
       }`}
     >

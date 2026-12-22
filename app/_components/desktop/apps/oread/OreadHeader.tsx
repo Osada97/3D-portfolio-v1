@@ -12,7 +12,7 @@ export function OreadHeader({ search, onSearch }: Props) {
       <AppIcon src={getApp("oread").icon} size={32} />
       <span className="font-serif text-wordmark font-bold">Oread</span>
 
-      <label className="ml-4 flex h-9.5 w-65 items-center gap-2 rounded-full bg-subtle px-3.5 text-ui text-ink-600">
+      <label className="field ml-4 flex h-9.5 w-65 items-center gap-2 rounded-full bg-subtle px-3.5 text-ui text-ink-600">
         <SearchIcon size={15} />
         <input
           value={search}
@@ -20,7 +20,7 @@ export function OreadHeader({ search, onSearch }: Props) {
           placeholder="Search Oread"
           aria-label="Search Oread"
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent text-ink-900 outline-none placeholder:text-ink-600"
+          className="min-w-0 flex-1 bg-transparent text-ink-900 placeholder:text-ink-600"
         />
       </label>
 
