@@ -25,7 +25,7 @@ export function TaskbarClock() {
   const now = useNow();
 
   return (
-    <div className="text-right text-label tabular-nums">
+    <div className="text-right text-label text-text tabular-nums">
       <div className="font-semibold">{formatTime(now)}</div>
       <div className="text-text-muted">{now.toLocaleDateString()}</div>
     </div>

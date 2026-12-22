@@ -5,7 +5,8 @@ import { DesktopIcon } from "./DesktopIcon";
 import { APPS } from "./os/apps";
 import { DESKTOP_ROOT_ATTRIBUTE } from "./os/desktopScale";
 import { OsProvider, useOsActions } from "./os/OsProvider";
-import { Taskbar } from "./Taskbar";
+import { StartMenu } from "./start/StartMenu";
+import { Taskbar } from "./taskbar/Taskbar";
 import { WindowLayer } from "./window/WindowLayer";
 
 export const Desktop = () => {
@@ -20,6 +21,7 @@ export const Desktop = () => {
           <ClockWidget />
         </div>
         <WindowLayer />
+        <StartMenu />
         <Taskbar />
       </div>
     </OsProvider>

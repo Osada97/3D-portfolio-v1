@@ -13,10 +13,16 @@ export type WindowState = {
   route: string | null;
 };
 
+/** The glass panels that open from the taskbar. Only one shows at a time. */
+export type PopoverId = "start" | "weather";
+
 export type OsState = {
   windows: Record<AppId, WindowState>;
   /** App ids from back to front: the last one is on top. */
   order: AppId[];
+  popover: PopoverId | null;
+  /** The text in the taskbar search box. */
+  query: string;
 };
 
 export type OsAction =
@@ -28,4 +34,7 @@ export type OsAction =
   | { type: "move"; id: AppId; position: Point }
   | { type: "navigate"; id: AppId; route: string | null }
   | { type: "startClosing"; id: AppId }
-  | { type: "finishClosing"; id: AppId };
+  | { type: "finishClosing"; id: AppId }
+  | { type: "togglePopover"; popover: PopoverId }
+  | { type: "closePopover" }
+  | { type: "search"; query: string };

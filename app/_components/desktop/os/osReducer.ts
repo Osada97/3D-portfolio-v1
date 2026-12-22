@@ -17,7 +17,12 @@ export function createInitialState(): OsState {
     ]),
   ) as OsState["windows"];
 
-  return { windows, order: APPS.map((app) => app.id) };
+  return {
+    windows,
+    order: APPS.map((app) => app.id),
+    popover: null,
+    query: "",
+  };
 }
 
 export function isVisible(window: WindowState) {
@@ -59,9 +64,14 @@ function bringToFront(state: OsState, id: AppId): OsState {
   };
 }
 
+function closePopover(state: OsState): OsState {
+  if (!state.popover) return state;
+  return { ...state, popover: null, query: "" };
+}
+
 function show(state: OsState, id: AppId, patch: Partial<WindowState> = {}) {
   return bringToFront(
-    update(state, id, {
+    update(closePopover(state), id, {
       open: true,
       closing: false,
       minimised: false,
@@ -72,45 +82,57 @@ function show(state: OsState, id: AppId, patch: Partial<WindowState> = {}) {
 }
 
 export function osReducer(state: OsState, action: OsAction): OsState {
-  const { id } = action;
-
   switch (action.type) {
     case "open":
-      return show(state, id, { route: action.route });
+      return show(state, action.id, { route: action.route });
 
     // A taskbar click: open, bring forward, or minimise if already in front.
     case "tap":
-      if (!isVisible(state.windows[id])) return show(state, id);
-      if (getFocusedApp(state) === id)
-        return update(state, id, { minimised: true });
-      return bringToFront(state, id);
+      if (!isVisible(state.windows[action.id])) return show(state, action.id);
+      if (getFocusedApp(state) === action.id)
+        return update(state, action.id, { minimised: true });
+      return bringToFront(state, action.id);
 
     case "focus":
-      return bringToFront(state, id);
+      return bringToFront(state, action.id);
 
     case "minimise":
-      return update(state, id, { minimised: true });
+      return update(state, action.id, { minimised: true });
 
     case "toggleMaximise":
-      return update(state, id, { maximised: !state.windows[id].maximised });
+      return update(state, action.id, {
+        maximised: !state.windows[action.id].maximised,
+      });
 
     case "move":
-      return update(state, id, { position: action.position });
+      return update(state, action.id, { position: action.position });
 
     case "navigate":
-      return update(state, id, { route: action.route });
+      return update(state, action.id, { route: action.route });
 
     case "startClosing":
-      return update(state, id, { closing: true });
+      return update(state, action.id, { closing: true });
 
     // Ignored if the app was opened again while it was fading out.
     case "finishClosing":
-      if (!state.windows[id].closing) return state;
-      return update(state, id, {
+      if (!state.windows[action.id].closing) return state;
+      return update(state, action.id, {
         open: false,
         closing: false,
         minimised: false,
         maximised: false,
       });
+
+    case "togglePopover":
+      return state.popover === action.popover
+        ? closePopover(state)
+        : { ...state, popover: action.popover, query: "" };
+
+    case "closePopover":
+      return closePopover(state);
+
+    // Typing in the taskbar shows its results in the Start menu.
+    case "search":
+      return { ...state, popover: "start", query: action.query };
   }
 }

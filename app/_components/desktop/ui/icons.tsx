@@ -72,3 +72,46 @@ export const SearchIcon = (props: IconProps) => (
     <path d="M20 20l-4-4" />
   </LineIcon>
 );
+
+export const PowerIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M12 3v8M6.3 7.3a8 8 0 1 0 11.4 0" />
+  </LineIcon>
+);
+
+export const WifiIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" />
+    <circle cx="12" cy="19.5" r="0.8" />
+  </LineIcon>
+);
+
+export const VolumeIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 0 1 0 6" />
+  </LineIcon>
+);
+
+export const BatteryIcon = () => (
+  <svg
+    width={22}
+    height={16}
+    viewBox="0 0 28 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.6}
+    aria-hidden="true"
+  >
+    <rect x="1" y="2" width="22" height="12" rx="3" />
+    <rect
+      x="4"
+      y="5"
+      width="14"
+      height="6"
+      rx="1"
+      fill="currentColor"
+      stroke="none"
+    />
+    <path d="M26 6v4" />
+  </svg>
+);

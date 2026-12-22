@@ -11,7 +11,7 @@ import type { AppId } from "./apps";
 import { WINDOW_CLOSE_MS } from "./constants";
 import { prefersReducedMotion } from "./motion";
 import { createInitialState, osReducer } from "./osReducer";
-import type { OsAction, OsState, Point } from "./types";
+import type { OsAction, OsState, Point, PopoverId } from "./types";
 
 function createActions(dispatch: (action: OsAction) => void) {
   return {
@@ -26,6 +26,10 @@ function createActions(dispatch: (action: OsAction) => void) {
       dispatch({ type: "move", id, position }),
     navigate: (id: AppId, route: string | null) =>
       dispatch({ type: "navigate", id, route }),
+    togglePopover: (popover: PopoverId) =>
+      dispatch({ type: "togglePopover", popover }),
+    closePopover: () => dispatch({ type: "closePopover" }),
+    search: (query: string) => dispatch({ type: "search", query }),
     /** Plays the fade-out first, then removes the window. */
     closeApp: (id: AppId) => {
       dispatch({ type: "startClosing", id });
