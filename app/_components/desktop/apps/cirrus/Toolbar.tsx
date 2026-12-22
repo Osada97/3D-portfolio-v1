@@ -5,6 +5,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   LockIcon,
+  OpenOutsideIcon,
   ReloadIcon,
 } from "../../ui/icons";
 import { getAddress } from "./address";
@@ -14,11 +15,11 @@ import { getPage, type Tab } from "./tabsReducer";
 type Props = {
   tab: Tab;
   onVisit: (input: string) => void;
-  onReload: () => void;
 };
 
-export function Toolbar({ tab, onVisit, onReload }: Props) {
+export function Toolbar({ tab, onVisit }: Props) {
   const { dispatch } = useCirrusTabs();
+  const page = getPage(tab);
 
   return (
     <div className="flex h-13 shrink-0 items-center gap-1 border-b border-ink-200 bg-window px-2.5 text-ink-600">
@@ -36,15 +37,30 @@ export function Toolbar({ tab, onVisit, onReload }: Props) {
       >
         <ChevronRightIcon />
       </ToolbarButton>
-      <ToolbarButton label="Reload" onClick={onReload}>
+      <ToolbarButton
+        label="Reload"
+        onClick={() => dispatch({ type: "reload" })}
+      >
         <ReloadIcon />
       </ToolbarButton>
       <AddressBar
         // A fresh input for every page, so an unfinished edit is dropped.
         key={`${tab.id}:${tab.index}`}
-        address={getAddress(getPage(tab))}
+        address={getAddress(page)}
         onVisit={onVisit}
       />
+      {page.kind === "external" && (
+        <a
+          href={page.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open in a real browser tab"
+          title="Open in a real browser tab"
+          className="flex size-8 items-center justify-center rounded-small transition-colors hover:bg-subtle"
+        >
+          <OpenOutsideIcon />
+        </a>
+      )}
     </div>
   );
 }

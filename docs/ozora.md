@@ -12,7 +12,8 @@ app/
   globals.css               The theme: every colour, size, shadow and animation
   layout.tsx                Loads the three fonts
   monitor/page.tsx          The /monitor route. Reads the posts and shows the scene
-  _lib/posts.ts             Reads content/oread/*.md (runs on the server)
+  _lib/                     Server code: reads the posts, checks websites
+  api/embeddable/route.ts   Tells Cirrus if a website can be shown inside it
   _components/
     three/                  The 3D scene: monitor model, camera, debug panel
     desktop/
@@ -69,7 +70,7 @@ Some details that are good to know:
 - **Which window is in front?** The last visible one in `order`. Bringing a window forward moves its id to the end of the list.
 - **Closing has two steps.** `startClosing` plays the fade-out. After 160ms, `finishClosing` removes the window.
 - **`route` says what an app is showing.** Oread uses it for the open post. `openApp("oread", "designing-ozora")` opens that post, and `openApp("oread")` opens the feed.
-- **Minimised windows are hidden, not removed.** This is why they remember what you were doing.
+- **Minimised windows are hidden, not removed.** This is why they remember what you were doing. The window shrinks into its taskbar button with a CSS transition (`window-minimised` in `globals.css`), and `os/dockPosition.ts` finds where the button is.
 
 ## 3. How the screen stays sharp, and why dragging divides by the scale
 
@@ -165,3 +166,19 @@ Posts are read when the site is built, and then cached. This has two effects:
 
 - With `npm run dev`, do a **hard refresh** (Ctrl + Shift + R) to see your changes. A normal refresh can show the old text.
 - On the live site, build and deploy again to publish a post.
+
+## 6. How Cirrus shows real websites
+
+Cirrus shows a website in an `<iframe>`, which is a page inside a page. Each website decides if it allows this, with a header called `X-Frame-Options` or `frame-ancestors`. Browsers always obey it.
+
+JavaScript on a page cannot read the headers of another website, so Cirrus asks our own server first:
+
+```
+type an address → /api/embeddable?url=… → yes: show the iframe
+                                        → no:  show the "Open in a new tab" card
+```
+
+- Wikipedia, react.dev and threejs.org allow it. GitHub and LinkedIn do not, so they show the card.
+- Google blocks its normal address, but allows a special one with `igu=1`. YouTube has one for videos. `apps/cirrus/embedUrl.ts` changes the address for you. Google does not document `igu=1`, so it could stop working one day. Cirrus would then show the card.
+- If you click a link **inside** a website and the next site blocks frames, the browser shows its own error there. Cirrus cannot see this. Use the button at the end of the address bar to open the tab's address in a real browser tab.
+- The server visits addresses that strangers type, so `_lib/publicLookup.ts` refuses private ones such as `localhost` or `192.168.0.1`. Keep that check if you change this code.

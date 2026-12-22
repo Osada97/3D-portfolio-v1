@@ -6,6 +6,8 @@ export type Tab = {
   /** Every page visited in this tab, and which of them is showing. */
   history: Page[];
   index: number;
+  /** Goes up on every reload, which makes React build the page again. */
+  reloads: number;
 };
 
 export type TabsState = { tabs: Tab[]; activeId: number; nextId: number };
@@ -15,11 +17,12 @@ export type TabsAction =
   | { type: "close"; id: number }
   | { type: "select"; id: number }
   | { type: "visit"; page: Page }
-  | { type: "go"; step: -1 | 1 };
+  | { type: "go"; step: -1 | 1 }
+  | { type: "reload" };
 
 function addTab({ tabs, nextId }: TabsState, page: Page): TabsState {
   return {
-    tabs: [...tabs, { id: nextId, history: [page], index: 0 }],
+    tabs: [...tabs, { id: nextId, history: [page], index: 0, reloads: 0 }],
     activeId: nextId,
     nextId: nextId + 1,
   };
@@ -75,5 +78,11 @@ export function tabsReducer(state: TabsState, action: TabsAction): TabsState {
         const index = tab.index + action.step;
         return tab.history[index] ? { ...tab, index } : tab;
       });
+
+    case "reload":
+      return updateActive(state, (tab) => ({
+        ...tab,
+        reloads: tab.reloads + 1,
+      }));
   }
 }

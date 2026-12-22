@@ -1,47 +1,46 @@
 "use client";
 
-import { useState } from "react";
 import { resolveInput } from "./address";
 import { useCirrusTabs } from "./CirrusTabsProvider";
-import { ExternalPage } from "./ExternalPage";
 import { NewTabPage } from "./NewTabPage";
 import { TabStrip } from "./TabStrip";
 import { getActiveTab, getPage } from "./tabsReducer";
 import { Toolbar } from "./Toolbar";
+import { WebPage } from "./WebPage";
 
-/** The browser. Real sites open in a real tab, because most block iframes. */
+/** The browser. Websites open inside it when they allow that. */
 export function Cirrus() {
   const { state, dispatch } = useCirrusTabs();
-  const [reloads, setReloads] = useState(0);
-  const tab = getActiveTab(state);
-  const page = getPage(tab);
+  const activeTab = getActiveTab(state);
 
   const visit = (input: string) => {
-    const target = resolveInput(input);
-    if (!target) return;
-    if (target.kind === "external") {
-      window.open(target.url, "_blank", "noopener,noreferrer");
-    }
-    dispatch({ type: "visit", page: target });
+    const page = resolveInput(input);
+    if (page) dispatch({ type: "visit", page });
   };
 
   return (
     <>
       <TabStrip />
-      <Toolbar
-        tab={tab}
-        onVisit={visit}
-        onReload={() => setReloads((count) => count + 1)}
-      />
-      <div
-        key={`${tab.id}:${tab.index}:${reloads}`}
-        className="min-h-0 flex-1 overflow-auto bg-ink-100"
-      >
-        {page.kind === "newTab" ? (
-          <NewTabPage onVisit={visit} />
-        ) : (
-          <ExternalPage url={page.url} />
-        )}
+      <Toolbar tab={activeTab} onVisit={visit} />
+      <div className="min-h-0 flex-1 bg-ink-100">
+        {/* Every tab stays on the page, so a website is not loaded again when
+            you come back to its tab. */}
+        {state.tabs.map((tab) => {
+          const page = getPage(tab);
+          return (
+            <div
+              key={`${tab.id}:${tab.index}:${tab.reloads}`}
+              hidden={tab.id !== activeTab.id}
+              className="h-full overflow-auto"
+            >
+              {page.kind === "newTab" ? (
+                <NewTabPage onVisit={visit} />
+              ) : (
+                <WebPage url={page.url} title={page.title} />
+              )}
+            </div>
+          );
+        })}
       </div>
     </>
   );

@@ -34,6 +34,12 @@ export function NewTabPage({ onVisit }: Props) {
           <AppIcon src={getApp("oread").icon} size={40} />
         </QuickLink>
         <QuickLink
+          label="Google"
+          onClick={() => openTab("https://www.google.com", "Google")}
+        >
+          <Badge className="bg-sky-800">G</Badge>
+        </QuickLink>
+        <QuickLink
           label="GitHub"
           onClick={() => openTab(PROFILE.links.github, "GitHub")}
         >

@@ -1,7 +1,7 @@
 import { getHost } from "./address";
 
-/** Most sites refuse to load in an iframe, so this card links to them. */
-export function ExternalPage({ url }: { url: string }) {
+/** For sites that refuse to load in an iframe: a card that links to them. */
+export function BlockedPage({ url }: { url: string }) {
   const host = getHost(url);
 
   return (

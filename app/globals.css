@@ -123,6 +123,7 @@
   --animate-window-in: ozIn 0.24s var(--ease-soft);
   --animate-window-out: ozOut 0.16s ease-in forwards;
   --animate-dock-land: ozLand 0.36s ease-out 0.24s;
+  --animate-loading: ozLoading 1.1s ease-in-out infinite;
   --animate-pop: ozUp 0.24s var(--ease-soft);
   --animate-fade: ozFade 0.3s ease-out;
   --animate-boot: ozBoot 1.2s ease-in-out;
@@ -149,6 +150,14 @@
     }
     75% {
       transform: scale(1.08);
+    }
+  }
+  @keyframes ozLoading {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
     }
   }
   @keyframes ozUp {

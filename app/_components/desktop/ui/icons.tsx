@@ -136,6 +136,12 @@ export const ReloadIcon = (props: IconProps) => (
   </LineIcon>
 );
 
+export const OpenOutsideIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+  </LineIcon>
+);
+
 export const LockIcon = (props: IconProps) => (
   <LineIcon {...props}>
     <rect x="5" y="11" width="14" height="10" rx="2" />
